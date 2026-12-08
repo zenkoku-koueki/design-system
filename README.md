@@ -9,7 +9,7 @@
 | --- | --- |
 | **[DESIGN.md](./DESIGN.md)** | 規定の本文。配色・タイポグラフィ・余白・部品・ロゴ規定。現在 **v1.4**（2026.11） |
 | **[styleguide.html](./styleguide.html)** | 見本帳。色見本・型スケール・部品を1ページで確認できる。[GitHub Pages で公開](https://zenkoku-koueki.github.io/design-system/styleguide.html)（ビルド不要・`main` に push すれば反映）。**DESIGN.md と同じ版に揃えて更新する** |
-| `assets/` | ロゴ資産（SVG / PNG）。協会ロゴ・財団ロゴ、透過版・白縁ぼかし版 |
+| `assets/` | ロゴ資産（SVG / PNG / AI）。協会ロゴ・財団ロゴ、透過版・白縁ぼかし版。`240612_全国公益新ロゴ_社名・サービス名+ロゴ4C_【岩】.ai` は協会ロゴ（社名・シェアコモン200）の Illustrator の元データ（書体・色の指定つき）。`logo.png`（1600×312）はこの元データの「ロゴ＋社名」から書き出したもの |
 | `index.html` | Pages のトップ。見本帳と DESIGN.md への入口 |
 
 対象: 協会サイト（koueki.jp）／財団サイト（koueki.or.jp）／各サービスサイト・LP／パンフレット・PDF などの印刷物。
