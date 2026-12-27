@@ -1071,6 +1071,15 @@
   .genre-tile .genre-name { font-size: 12px; font-weight: 500; color: var(--g-ink); }
   .genre-tile h4 { margin: 8px 0 12px; font-size: 16px; line-height: 1.5; color: var(--navy-900); }
   .genre-tile .genre-ver { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--navy-700); color: var(--white); font-size: 12px; font-weight: 500; }
+
+  /* §21 写真の上の文字 */
+  .halo-demo.photo-demo { display: block; padding: 40px 32px; background: linear-gradient(to right, rgba(255,255,255,.65), rgba(255,255,255,.25) 50%, transparent), linear-gradient(180deg, #8DB9DA 0%, #BCD8EC 55%, #E4EFF7 100%); }
+  .photo-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; max-width: 620px; text-shadow: 0 0 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.9), 0 0 20px rgba(255,255,255,.75), 0 0 40px rgba(255,255,255,.55); }
+  .photo-badge { padding: 6px 16px; border-radius: 999px; background: var(--navy-800); color: var(--white); font-size: 12px; font-weight: 500; text-shadow: none; }
+  .eyebrow-en.photo-en { margin-top: 20px; color: var(--navy-800); }
+  .photo-catch { margin: 16px 0 0; font-family: var(--ff-jp-serif); font-size: clamp(24px, 4vw, 40px); font-weight: 600; line-height: 1.45; color: var(--navy-900); }
+  .photo-lead { margin: 20px 0 0; font-size: 16px; line-height: 1.8; color: var(--ink-800); }
+  @media (max-width: 640px) { .halo-demo.photo-demo { padding: 32px 20px; } }
 </style>
 </head>
 <body>
@@ -1101,6 +1110,7 @@
       <a href="#subpages">下層ページ</a>
       <a href="#roles">役割・フォーム・表記</a>
       <a href="#genre">自称・分類の色</a>
+      <a href="#photo-text">写真の上の文字</a>
     </div>
   </div>
 </nav>
@@ -1108,7 +1118,7 @@
 <!-- ===== Doc hero ===== -->
 <header class="doc-hero">
   <div class="page doc-hero-inner">
-    <div class="doc-hero-eyebrow">Design System v1.7</div>
+    <div class="doc-hero-eyebrow">Design System v1.8</div>
     <h1>信頼を<br/><span class="accent">よりモダンに</span>伝える</h1>
     <p>全国公益法人協会のブランド資産を、上品な<strong>ミディアムブルー</strong>とクールグレーで再定義したデザインシステムです。Web・印刷物・広報物まで、一貫した佇まいで「公益・一般法人の心強いミカタ」を表現します。</p>
     <div class="doc-hero-meta">
@@ -2487,7 +2497,7 @@
 
     <h3 class="subhead">ヒーローの構成順</h3>
     <div class="card">
-      <p style="margin:0">グループ帰属バッジ（Navy 800 のピル / 12px）→ 英字エイブロー → <strong>Serif キャッチ（2行・句読点なし・改行で区切る）</strong>→ リード 16px → 補足 14px → CTA 2つ（Primary ＋ Outline）。文字側には白のフェード（<code class="tok">rgba(255,255,255,.65)</code> → transparent）を重ね、写真上のアウトラインボタンには <code class="tok">rgba(255,255,255,.7)</code> ＋ <code class="tok">backdrop-filter: blur(4px)</code> を敷きます。オレンジのキャッチピルは使いません。</p>
+      <p style="margin:0">グループ帰属バッジ（Navy 800 のピル / 12px）→ 英字エイブロー（Navy 800・バッジとは別の行 → §21）→ <strong>Serif キャッチ（2行・句読点なし・改行で区切る）</strong>→ リード 16px → 補足 14px → CTA 2つ（Primary ＋ Outline）。文字側には白のフェード（<code class="tok">rgba(255,255,255,.65)</code> → transparent）を重ね、写真上のアウトラインボタンには <code class="tok">rgba(255,255,255,.7)</code> ＋ <code class="tok">backdrop-filter: blur(4px)</code> を敷きます。オレンジのキャッチピルは使いません。</p>
     </div>
 
     <h3 class="subhead">画像枠は実比率に合わせる（白帯禁止）</h3>
@@ -2888,9 +2898,45 @@
   </div>
 </section>
 
+<!-- ====== Section: 写真の上の文字 (v1.8 §21) ====== -->
+<section class="ds" id="photo-text">
+  <div class="page">
+    <div class="ds-head">
+      <div>
+        <span class="ds-head-num">21</span>
+        <div class="ds-head-tag">Text on Photo</div>
+      </div>
+      <div>
+        <h2>写真の上の文字</h2>
+        <p>写真のヒーローに載せる文字の色と、バッジと英字の置き方です。公開中のヒーローで測り、小さい文字を Navy 600 から Navy 800 に改めました。</p>
+      </div>
+    </div>
+
+    <div class="halo-demo photo-demo">
+      <div class="photo-copy">
+        <span class="photo-badge">全国公益法人協会グループ</span>
+        <span class="eyebrow-en photo-en">Japan Foundation</span>
+        <p class="photo-catch">担い手が減る時代に<br/>公益活動の歩みを止めない</p>
+        <p class="photo-lead">公益法人の実務に精通した専門家が、事務局をできるところからお支えします。</p>
+      </div>
+    </div>
+    <p class="muted" style="margin: 10px 0 var(--s-5); font-family: var(--ff-jp);">背景は写真の代わりのグラデーション。バッジと英字は、どの幅でも別の行に置く（§21-2）</p>
+
+    <div class="scroll-x" tabindex="0" role="region" aria-label="写真の上の文字の色"><table class="ds-table">
+      <thead><tr><th>文字</th><th>色</th><th>測った最低値</th><th>使わない色</th></tr></thead>
+      <tbody>
+        <tr><td>英字エイブロー</td><td><span class="role-dot" style="--c: var(--navy-800);"></span>Navy 800</td><td>5.17:1</td><td>Navy 600（3.26:1）・Blue 600</td></tr>
+        <tr><td>Serif キャッチ</td><td><span class="role-dot" style="--c: var(--navy-900);"></span>Navy 900</td><td>6.61:1</td><td>白抜き文字</td></tr>
+        <tr><td>リード・補足</td><td><span class="role-dot" style="--c: var(--ink-800);"></span>Ink 800</td><td>5.86:1</td><td>Ink 700（4.25:1）・Ink 600</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top: 10px; font-family: var(--ff-jp);">財団サイトのトップを 320〜1280px の8つの幅で描画し、文字だけを消した画素で測った値。写真を差し替えたら測り直す（§21-1）</p>
+  </div>
+</section>
+
 <footer class="doc-foot">
   <div class="page">
-    <p>© <strong>全国公益法人協会</strong> · Design System v1.7 — Updated 2026.12<br/>
+    <p>© <strong>全国公益法人協会</strong> · Design System v1.8 — Updated 2026.12<br/>
     本書はブランド資産の使用方針をまとめたガイドラインです。Web・印刷物の制作時はかならず本書を参照してください。</p>
   </div>
 </footer>
