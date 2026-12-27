@@ -1062,6 +1062,15 @@
     .sp-kv th, .sp-kv td { padding: 16px; }
     .sp-stack { grid-template-columns: 1fr; }
   }
+
+  /* §20-2 分類の色。資料を分類で探すページだけで使う */
+  .genre-legend { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .genre-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--g-line); border-radius: 999px; background: var(--g-tint); color: var(--g-ink); font-size: 14px; font-weight: 500; }
+  .genre-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--g-ink); flex: none; }
+  .genre-tile { border: 1px solid var(--g-line); border-left: 6px solid var(--g-ink); border-radius: 16px; background: var(--g-tint); padding: 16px 20px; }
+  .genre-tile .genre-name { font-size: 12px; font-weight: 500; color: var(--g-ink); }
+  .genre-tile h4 { margin: 8px 0 12px; font-size: 16px; line-height: 1.5; color: var(--navy-900); }
+  .genre-tile .genre-ver { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--navy-700); color: var(--white); font-size: 12px; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -1091,6 +1100,7 @@
       <a href="#site">Web 実装</a>
       <a href="#subpages">下層ページ</a>
       <a href="#roles">役割・フォーム・表記</a>
+      <a href="#genre">自称・分類の色</a>
     </div>
   </div>
 </nav>
@@ -1098,7 +1108,7 @@
 <!-- ===== Doc hero ===== -->
 <header class="doc-hero">
   <div class="page doc-hero-inner">
-    <div class="doc-hero-eyebrow">Design System v1.6</div>
+    <div class="doc-hero-eyebrow">Design System v1.7</div>
     <h1>信頼を<br/><span class="accent">よりモダンに</span>伝える</h1>
     <p>全国公益法人協会のブランド資産を、上品な<strong>ミディアムブルー</strong>とクールグレーで再定義したデザインシステムです。Web・印刷物・広報物まで、一貫した佇まいで「公益・一般法人の心強いミカタ」を表現します。</p>
     <div class="doc-hero-meta">
@@ -1346,7 +1356,7 @@
     </p>
 
     <h3 class="subhead">Semantic — 状態色（緑禁則）</h3>
-    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">ブランドポリシーとして<strong>緑色は使用しません</strong>。「完了・受付中」などのポジティブな状態は Navy で表現し、注意は Warning、エラーは Danger を使い分けます。</p>
+    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">ブランドポリシーとして<strong>緑色は使用しません</strong>（例外は分類の色だけ。§20-2）。「完了・受付中」などのポジティブな状態は Navy で表現し、注意は Warning、エラーは Danger を使い分けます。</p>
     <div class="grid-3">
       <div class="swatch dark">
         <div class="swatch-color" style="background: var(--success);"></div>
@@ -1444,7 +1454,7 @@
         </div>
         <div class="type-row">
           <div class="type-tag"><b>Body</b><span>Noto Sans JP / 400</span><br/><span class="px">16 / 1.8（v1.5）</span></div>
-          <div class="type-sample ts-body16">公益法人の運営は、関連法令の改正や行政庁の運用指針により毎年のように要点が更新されます。当協会では、最新の通達・運用事例を踏まえ、書類整備から会議運営、税務対応までを一気通貫で支援しています。</div>
+          <div class="type-sample ts-body16">公益法人の運営は、関連法令の改正や行政庁の運用指針により毎年のように要点が更新されます。弊社では、最新の通達・運用事例を踏まえ、書類整備から会議運営、税務対応までを一気通貫で支援しています。</div>
         </div>
         <div class="type-row">
           <div class="type-tag"><b>Small / Caption</b><span>Noto Sans JP / 400</span><br/><span class="px">14 / 1.8 — 色は Ink 600</span></div>
@@ -2138,7 +2148,7 @@
           </li>
           <li><span class="sp-date">2026/03/13</span><span class="sp-pill">お知らせ</span><a href="#">新刊『公益法人会計の教科書【初級】【中級】』を刊行します</a>
           </li>
-          <li><span class="sp-date">2026/03/06</span><span class="sp-pill" style="background: var(--blue-600);">メディア</span><a href="#">日本経済新聞に当協会の調査データが引用されました</a>
+          <li><span class="sp-date">2026/03/06</span><span class="sp-pill" style="background: var(--blue-600);">メディア</span><a href="#">日本経済新聞に弊社の調査データが引用されました</a>
           </li>
         </ul>
       </div>
@@ -2795,9 +2805,92 @@
   </div>
 </section>
 
+<!-- ====== Section: 自称・分類の色 (v1.7 §20) ====== -->
+<section class="ds" id="genre">
+  <div class="page">
+    <div class="ds-head">
+      <div>
+        <span class="ds-head-num">20</span>
+        <div class="ds-head-tag">Naming &amp; Category Colors</div>
+      </div>
+      <div>
+        <h2>自称・分類の色</h2>
+        <p>協会と財団の自称と、資料を分類で探すページだけで使う色をまとめました。共通の色は変えていません。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">自称</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>協会は「弊社」</h4>
+        <p>株式会社なので「弊社」とする。「当協会」「当会」「弊会」は使わない。</p>
+      </div>
+      <div class="card">
+        <h4>財団は「当財団」</h4>
+        <p>両方が出るページでは、最初に正式な名前を書いて、どちらのことか分かるようにする（§20-1）。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">分類の色</h3>
+    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">緑を使わない・オレンジを1画面に1か所までとする決まりの例外です。飾りではなく、多くの資料から目当ての棚を見つけるための目印として使います。</p>
+    <ul class="genre-legend" aria-label="分類の凡例の見本">
+      <li class="genre-chip" style="--g-tint: #EAF4EC; --g-line: #B7D9BF; --g-ink: #1F6B3A;"><span class="genre-dot" aria-hidden="true"></span>公益認定・法人運営</li>
+      <li class="genre-chip" style="--g-tint: #E6F3FB; --g-line: #BFE0F4; --g-ink: #1B5E92;"><span class="genre-dot" aria-hidden="true"></span>会計</li>
+      <li class="genre-chip" style="--g-tint: #FBF0E6; --g-line: #EFCFA8; --g-ink: #9A5216;"><span class="genre-dot" aria-hidden="true"></span>移行法人</li>
+      <li class="genre-chip" style="--g-tint: #FBF6E1; --g-line: #E8D89A; --g-ink: #806011;"><span class="genre-dot" aria-hidden="true"></span>税務</li>
+      <li class="genre-chip" style="--g-tint: #F1EDF8; --g-line: #CFC2E6; --g-ink: #5B3E96;"><span class="genre-dot" aria-hidden="true"></span>公益信託</li>
+      <li class="genre-chip" style="--g-tint: #EAEEF6; --g-line: #C3CDE2; --g-ink: #15305F;"><span class="genre-dot" aria-hidden="true"></span>法令</li>
+      <li class="genre-chip" style="--g-tint: #F1F3F7; --g-line: #C7CCD6; --g-ink: #3F4759;"><span class="genre-dot" aria-hidden="true"></span>統計・委員会</li>
+    </ul>
+    <div class="grid-3" style="margin-bottom: var(--s-5);">
+      <div class="genre-tile" style="--g-tint: #EAF4EC; --g-line: #B7D9BF; --g-ink: #1F6B3A;">
+        <span class="genre-name">公益認定・法人運営</span>
+        <h4>公益認定の申請の手引き</h4>
+        <span class="genre-ver">現行</span>
+      </div>
+      <div class="genre-tile" style="--g-tint: #E6F3FB; --g-line: #BFE0F4; --g-ink: #1B5E92;">
+        <span class="genre-name">会計</span>
+        <h4>公益法人会計基準</h4>
+        <span class="genre-ver">現行</span>
+      </div>
+      <div class="genre-tile" style="--g-tint: #FBF0E6; --g-line: #EFCFA8; --g-ink: #9A5216;">
+        <span class="genre-name">移行法人</span>
+        <h4>公益目的支出計画の手引き</h4>
+        <span class="genre-ver">現行</span>
+      </div>
+    </div>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="分類の色"><table class="ds-table">
+      <thead><tr><th>分類</th><th>地</th><th>枠</th><th>文字・帯・丸印</th><th>地の上の文字</th></tr></thead>
+      <tbody>
+        <tr><td>公益認定・法人運営</td><td><span class="role-dot" style="--c: #EAF4EC;"></span><code class="tok">#EAF4EC</code></td><td><span class="role-dot" style="--c: #B7D9BF;"></span><code class="tok">#B7D9BF</code></td><td><span class="role-dot" style="--c: #1F6B3A;"></span><code class="tok">#1F6B3A</code></td><td>5.79:1</td></tr>
+        <tr><td>会計</td><td><span class="role-dot" style="--c: #E6F3FB;"></span><code class="tok">#E6F3FB</code></td><td><span class="role-dot" style="--c: #BFE0F4;"></span><code class="tok">#BFE0F4</code></td><td><span class="role-dot" style="--c: #1B5E92;"></span><code class="tok">#1B5E92</code></td><td>6.07:1</td></tr>
+        <tr><td>移行法人</td><td><span class="role-dot" style="--c: #FBF0E6;"></span><code class="tok">#FBF0E6</code></td><td><span class="role-dot" style="--c: #EFCFA8;"></span><code class="tok">#EFCFA8</code></td><td><span class="role-dot" style="--c: #9A5216;"></span><code class="tok">#9A5216</code></td><td>5.21:1</td></tr>
+        <tr><td>税務</td><td><span class="role-dot" style="--c: #FBF6E1;"></span><code class="tok">#FBF6E1</code></td><td><span class="role-dot" style="--c: #E8D89A;"></span><code class="tok">#E8D89A</code></td><td><span class="role-dot" style="--c: #806011;"></span><code class="tok">#806011</code></td><td>5.38:1</td></tr>
+        <tr><td>公益信託</td><td><span class="role-dot" style="--c: #F1EDF8;"></span><code class="tok">#F1EDF8</code></td><td><span class="role-dot" style="--c: #CFC2E6;"></span><code class="tok">#CFC2E6</code></td><td><span class="role-dot" style="--c: #5B3E96;"></span><code class="tok">#5B3E96</code></td><td>7.07:1</td></tr>
+        <tr><td>法令</td><td><span class="role-dot" style="--c: #EAEEF6;"></span><code class="tok">#EAEEF6</code></td><td><span class="role-dot" style="--c: #C3CDE2;"></span><code class="tok">#C3CDE2</code></td><td><span class="role-dot" style="--c: #15305F;"></span><code class="tok">#15305F</code></td><td>11.15:1</td></tr>
+        <tr><td>統計・委員会</td><td><span class="role-dot" style="--c: #F1F3F7;"></span><code class="tok">#F1F3F7</code></td><td><span class="role-dot" style="--c: #C7CCD6;"></span><code class="tok">#C7CCD6</code></td><td><span class="role-dot" style="--c: #3F4759;"></span><code class="tok">#3F4759</code></td><td>8.38:1</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid-3" style="margin-top: var(--s-5);">
+      <div class="card">
+        <h4>使うのは資料の索引だけ</h4>
+        <p>お知らせやコラムの一覧、トップページ、広報物には広げない。<strong>ボタン・ナビ・状態の表示は Navy と Blue のまま</strong>。</p>
+      </div>
+      <div class="card">
+        <h4>色だけで示さない</h4>
+        <p>凡例と見出しに分類の名前を文字で書く。白黒で印刷しても、色の見え方が違っても分かるようにする。</p>
+      </div>
+      <div class="card">
+        <h4>薄めない・混ぜない・増やさない</h4>
+        <p>文字を <code class="tok">opacity</code> で薄くしない。1枚に2色を混ぜない。色は7つまで（§20-2）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="doc-foot">
   <div class="page">
-    <p>© <strong>全国公益法人協会</strong> · Design System v1.6 — Updated 2026.12<br/>
+    <p>© <strong>全国公益法人協会</strong> · Design System v1.7 — Updated 2026.12<br/>
     本書はブランド資産の使用方針をまとめたガイドラインです。Web・印刷物の制作時はかならず本書を参照してください。</p>
   </div>
 </footer>
