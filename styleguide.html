@@ -50,6 +50,13 @@
     --warning: #B8551E;     /* v1.1: Orange 700 — 白文字を載せても 4.82:1 */
     --danger:  #C24444;     /* v1.1: 旧 #D04C4C は白地 4.36:1 で AA 未達 */
 
+    /* Roles — 色の役割（§19-1）。値は足さず、上の色を指すだけ */
+    --c-surface: var(--white);       --c-surface-sub: var(--ink-50);
+    --c-line: var(--ink-200);        --c-line-control: var(--ink-500);
+    --c-action: var(--blue-600);     --c-action-hover: var(--navy-700);
+    --c-on-action: var(--white);
+    --c-caution: var(--warning);     --c-error: var(--danger);
+
     /* Spacing scale (4pt base) */
     --s-1: 4px;
     --s-2: 8px;
@@ -81,6 +88,20 @@
     --ff-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
+  /* 面で変わる役割。濃紺の面は .on-dark、その中の白いカードは .on-light */
+  :root, .on-light {
+    --c-text: var(--ink-900);        --c-heading: var(--navy-800);
+    --c-text-sub: var(--ink-600);
+    --c-link: var(--navy-600);       --c-link-hover: var(--navy-800);
+    --c-focus: var(--blue-600);
+  }
+  .on-dark {
+    --c-text: var(--white);          --c-heading: var(--white);
+    --c-text-sub: var(--blue-200);
+    --c-link: var(--blue-200);       --c-link-hover: var(--white);
+    --c-focus: var(--blue-300);
+  }
+
   *,*::before,*::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
@@ -94,8 +115,7 @@
   }
   img { max-width: 100%; display: block; }
   /* フォーカスの線（§14-4・§17-10）。濃紺の面では Blue 300 */
-  :focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
-  .on-dark :focus-visible { outline-color: var(--blue-300); }
+  :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
   /* 動きを減らす設定では、浮き上がりと変化の時間をなくす（§14-4） */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -193,7 +213,7 @@
     font-size: 12px;
     font-weight: 600;
     letter-spacing: .22em;
-    color: var(--blue-600);
+    color: var(--navy-600);   /* 青みのある面なので Blue 600 では足りない（§19-2） */
     text-transform: uppercase;
     margin-bottom: var(--s-4);
   }
@@ -646,8 +666,7 @@
     line-height: 1;
     margin-bottom: 8px;
     background: linear-gradient(120deg, #fff, var(--blue-200));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .stat .lbl { font-size: 13px; color: var(--blue-200); }
 
@@ -677,6 +696,19 @@
     background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B3F77' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px;
   }
   .textarea { min-height: 96px; resize: vertical; }
+  /* 必須・任意・エラー・送信完了（§19-3） */
+  .field label .req, .field label .opt { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: var(--r-sm); font-size: 12px; font-weight: 500; }
+  .req { background: var(--navy-700); color: var(--white); }
+  .opt { background: var(--ink-100); color: var(--ink-700); }
+  .input[aria-invalid="true"] { border: 2px solid var(--c-error); padding: 11.5px 13.5px; }
+  .input[aria-invalid="true"]:focus { border-color: var(--c-error); box-shadow: 0 0 0 4px rgba(194,68,68,.15); }
+  .field .field-error { display: flex; gap: 6px; align-items: flex-start; margin: 0; font-size: 14px; line-height: 1.6; color: var(--c-error); }
+  .field .field-error[hidden] { display: none; }
+  .field-error::before { content: "!"; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font: 700 12px/1 var(--ff-en); }
+  .form-done h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 20px; color: var(--c-heading); }
+  .form-done h4 svg { flex: none; width: 28px; height: 28px; padding: 5px; border-radius: 50%; background: var(--success); stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .form-done p { font-size: 16px; color: var(--ink-800); margin: 0 0 12px; }
+  .role-dot { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; border: 1px solid var(--ink-500); vertical-align: -2px; background: var(--c); }
   .check {
     display: inline-flex; align-items: center; gap: 10px;
     min-height: 44px;
@@ -751,7 +783,7 @@
   .hero-en {
     font-family: var(--ff-en);
     letter-spacing: .35em;
-    color: var(--blue-600);
+    color: var(--navy-600);   /* §19-2 */
     font-size: 13px;
     font-weight: 600;
     margin: 28px 0 10px;
@@ -1058,6 +1090,7 @@
       <a href="#a11y">Accessibility</a>
       <a href="#site">Web 実装</a>
       <a href="#subpages">下層ページ</a>
+      <a href="#roles">役割・フォーム・表記</a>
     </div>
   </div>
 </nav>
@@ -1065,7 +1098,7 @@
 <!-- ===== Doc hero ===== -->
 <header class="doc-hero">
   <div class="page doc-hero-inner">
-    <div class="doc-hero-eyebrow">Design System v1.5</div>
+    <div class="doc-hero-eyebrow">Design System v1.6</div>
     <h1>信頼を<br/><span class="accent">よりモダンに</span>伝える</h1>
     <p>全国公益法人協会のブランド資産を、上品な<strong>ミディアムブルー</strong>とクールグレーで再定義したデザインシステムです。Web・印刷物・広報物まで、一貫した佇まいで「公益・一般法人の心強いミカタ」を表現します。</p>
     <div class="doc-hero-meta">
@@ -1475,14 +1508,14 @@
       </div>
     </div>
 
-    <h3 class="subhead">Font Stack — Web は stack を手書きしない</h3>
+    <h3 class="subhead">Font Stack — 書体は変数で宣言する</h3>
     <div class="grid-2">
       <div class="card">
-        <h4>Web（next/font）</h4>
-        <p>フレームワークが生成する CSS 変数をそのまま使う。フォールバックは metric-adjusted な <code class="tok">local(Arial)</code> 1枚で、<strong>Hiragino / Yu Gothic は Web の stack に入らない</strong>。CJK は unicode-range 分割で配信されるため、<code class="tok">subsets: ['latin']</code> でも和文グリフは読み込まれる。</p>
+        <h4>Web の実装</h4>
+        <p>CSS 変数を1か所で宣言し、部品は <code class="tok">font-sans</code> / <code class="tok">font-serif</code> / <code class="tok">font-en</code> だけを使う。変数に入れる名前は配信の方法で変わる（可変フォントのパッケージなら <code class="tok">Noto Sans JP Variable</code>）。最後は総称で終え、<strong>Hiragino / Yu Gothic は並べない</strong>。書き間違えてもエラーは出ないので、使われた書体を開発者ツールで確かめる（§3-6）。</p>
       </div>
       <div class="card">
-        <h4>印刷・スライド・その他の媒体</h4>
+        <h4>印刷・スライド・単体の HTML</h4>
         <p><code class="tok">--ff-jp</code> / <code class="tok">--ff-jp-serif</code> / <code class="tok">--ff-en</code> の stack を使う（巻末トークン参照）。等幅（JetBrains Mono）は現状どの実装でも未使用。</p>
       </div>
     </div>
@@ -1658,7 +1691,7 @@
       <div class="btn-row">
         <a class="btn btn-primary" href="#">サービス紹介サイトへ <span aria-hidden="true">→</span></a>
         <a class="btn btn-navy" href="#">資料を請求する</a>
-        <a class="btn btn-outline" href="#">お問い合わせ</a>
+        <a class="btn btn-outline" href="#">お問合せ</a>
         <a class="btn btn-ghost" href="#">詳細を見る</a>
         <a class="btn btn-link" href="#">月刊「公益」を読む</a>
       </div>
@@ -1719,7 +1752,7 @@
     <div class="grid-3">
       <div class="stat">
         <div class="num">¥6,000<span style="font-size: 18px; opacity: .8;">/月〜</span></div>
-        <div class="lbl">シェアコモン 200 月額会費</div>
+        <div class="lbl">シェアコモン200 月額会費（税込）</div>
       </div>
       <div class="stat">
         <div class="num">5士業</div>
@@ -1736,15 +1769,15 @@
     <div class="card">
       <div class="grid-2" style="gap: var(--s-5);">
         <div class="field">
-          <label for="f1">法人名</label>
-          <input id="f1" class="input" placeholder="例) 公益財団法人 〇〇" />
+          <label for="f1">法人名 <span class="req">必須</span></label>
+          <input id="f1" class="input" required autocomplete="organization" placeholder="例）公益財団法人 〇〇" />
         </div>
         <div class="field">
-          <label for="f2">ご担当者名</label>
-          <input id="f2" class="input" placeholder="例) 田中 太郎" />
+          <label for="f2">ご担当者名 <span class="req">必須</span></label>
+          <input id="f2" class="input" required autocomplete="name" placeholder="例）田中 太郎" />
         </div>
         <div class="field">
-          <label for="f3">ご相談カテゴリ</label>
+          <label for="f3">ご相談カテゴリ <span class="opt">任意</span></label>
           <select id="f3" class="select">
             <option>会計・税務に関するご相談</option>
             <option>定期提出書類について</option>
@@ -1753,11 +1786,11 @@
           </select>
         </div>
         <div class="field">
-          <label for="f4">メールアドレス <span class="hint">返信先となります</span></label>
-          <input id="f4" class="input" type="email" placeholder="name@example.or.jp" />
+          <label for="f4">メールアドレス <span class="req">必須</span> <span class="hint">返信先となります</span></label>
+          <input id="f4" class="input" type="email" required autocomplete="email" placeholder="name@example.or.jp" />
         </div>
         <div class="field" style="grid-column: 1 / -1;">
-          <label for="f5">ご相談内容</label>
+          <label for="f5">ご相談内容 <span class="opt">任意</span></label>
           <textarea id="f5" class="textarea" placeholder="お困りの背景や、これまでの経緯をご記入ください。"></textarea>
         </div>
         <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
@@ -2006,7 +2039,7 @@
       <div style="display: flex; align-items: center; gap: var(--s-5); padding: 10px 24px; background: var(--ink-50); border-bottom: 1px solid var(--ink-200); font-size: 12px; color: var(--ink-600);">
         <span style="display:inline-flex; align-items:center; gap:6px;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
-          受付時間 平日9:00–17:00（土日祝休み）
+          受付時間 平日 9:00〜17:00（土日祝休み）
         </span>
         <span style="margin-left:auto; display:flex; gap: 16px; align-items: center;">
           <a href="#" style="color: var(--ink-600); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px;">サイトマップ</a>
@@ -2099,13 +2132,13 @@
           <a href="#" class="btn btn-link" style="margin-left: auto;">一覧へ →</a>
         </div>
         <ul class="sp-news is-card">
-          <li><span class="sp-date">2026.04.08</span><span class="sp-pill">お知らせ</span><a href="#">基準策定メンバーが自ら執筆『令和6年公益法人会計完全ガイド』を刊行します</a>
+          <li><span class="sp-date">2026/04/08</span><span class="sp-pill">お知らせ</span><a href="#">基準策定メンバーが自ら執筆『令和6年公益法人会計完全ガイド』を刊行します</a>
           </li>
-          <li><span class="sp-date">2026.03.23</span><span class="sp-pill">お知らせ</span><a href="#">『新訂版 公益法人一般法人の機関と運営』【上巻】【下巻】を刊行</a>
+          <li><span class="sp-date">2026/03/23</span><span class="sp-pill">お知らせ</span><a href="#">『新訂版 公益法人一般法人の機関と運営』【上巻】【下巻】を刊行</a>
           </li>
-          <li><span class="sp-date">2026.03.13</span><span class="sp-pill">お知らせ</span><a href="#">新刊『公益法人会計の教科書【初級】【中級】』を刊行します</a>
+          <li><span class="sp-date">2026/03/13</span><span class="sp-pill">お知らせ</span><a href="#">新刊『公益法人会計の教科書【初級】【中級】』を刊行します</a>
           </li>
-          <li><span class="sp-date">2026.03.06</span><span class="sp-pill" style="background: var(--blue-600);">メディア</span><a href="#">日本経済新聞に当協会の調査データが引用されました</a>
+          <li><span class="sp-date">2026/03/06</span><span class="sp-pill" style="background: var(--blue-600);">メディア</span><a href="#">日本経済新聞に当協会の調査データが引用されました</a>
           </li>
         </ul>
       </div>
@@ -2293,7 +2326,7 @@
     <div class="card" style="padding: 0; overflow: hidden;">
       <div class="contact-grid">
         <div class="on-dark" style=" background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: #fff; position: relative; overflow: hidden;">
-          <div style="position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(123,193,237,.4), transparent 70%); pointer-events: none;"></div>
+          <div style="position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(123,193,237,.2), transparent 70%); pointer-events: none;"></div>
           <span class="eyebrow-en" style="color: var(--blue-300);">CONTACT</span>
           <h3 style="margin: 8px 0 4px; font-size: 24px;">お問合せはこちら</h3>
           <p style="margin: 0 0 20px; color: rgba(255,255,255,.86);">運営に関するご相談・資料請求など、お気軽にお問合せください。</p>
@@ -2301,7 +2334,7 @@
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span class="contact-tel">03-5577-2023</span>
           </a>
-          <p style="margin: 12px 0 0; font-size: 14px; color: var(--blue-200);">受付時間 平日9:00–17:00（土日祝休み）</p>
+          <p style="margin: 12px 0 0; font-size: 14px; color: var(--blue-200);">受付時間 平日 9:00〜17:00（土日祝休み）</p>
         </div>
         <div style=" background: var(--white); display: flex; flex-direction: column; justify-content: center; gap: 12px;">
           <a class="btn btn-primary btn-lg" href="#">新規ご利用に関するお問合せ →</a>
@@ -2526,7 +2559,7 @@
         <nav class="sp-crumb" aria-label="パンくずリスト（見本・記事）"><a href="#">ホーム</a> / <a href="#">お知らせ</a> / <span>記事</span></nav>
         <p class="eyebrow-en" style="margin-top: 24px;">News</p>
         <div class="sp-h1 is-article">全国公益AIナビ 0.8.0 を公開しました</div>
-        <div class="sp-meta"><span class="sp-date">2026.11.04</span>　<span class="sp-pill">お知らせ</span></div>
+        <div class="sp-meta"><span class="sp-date">2026/11/04</span>　<span class="sp-pill">お知らせ</span></div>
       </div>
     </div>
     <p class="muted" style="margin-top: 10px;">上: 一覧・固定ページ（h1 24 → 32px）。下: 記事の詳細（h1 22 → 28px、本文と同じ 768px の列）。帯は Ink 50 の地に Ink 200 の下線。中央寄せ＋下線の見出しは使いません。</p>
@@ -2562,9 +2595,9 @@
     <div class="grid-2 sp-stack">
       <div>
         <ul class="sp-news">
-          <li><span class="sp-date">2026.11.04</span><span class="sp-pill">お知らせ</span><a href="#">全国公益AIナビ 0.8.0 を公開しました</a></li>
-          <li><span class="sp-date">2026.10.21</span><span class="sp-pill">AIナビ</span><a href="#">回答の出典表示を改善しました</a></li>
-          <li><span class="sp-date">2026.10.02</span><span class="sp-pill">財団</span><a href="#">資料集を公開しました</a></li>
+          <li><span class="sp-date">2026/11/04</span><span class="sp-pill">お知らせ</span><a href="#">全国公益AIナビ 0.8.0 を公開しました</a></li>
+          <li><span class="sp-date">2026/10/21</span><span class="sp-pill">AIナビ</span><a href="#">回答の出典表示を改善しました</a></li>
+          <li><span class="sp-date">2026/10/02</span><span class="sp-pill">財団</span><a href="#">資料集を公開しました</a></li>
         </ul>
         <p class="muted" style="margin-top: 10px;">細線で区切りカードにしない。768px 以上は「日付 110px ／ カテゴリ ／ タイトル」、768px 未満は日付とカテゴリの下にタイトル。日付は Ink 600。</p>
       </div>
@@ -2582,12 +2615,12 @@
     </div>
     <h4 class="sp-year"><span class="sp-en">2026</span>年</h4>
     <ul class="sp-news">
-      <li><span class="sp-date">2026.10.10</span><span class="sp-pill sp-pill-update">更新履歴</span><a href="#">全国公益AIナビが 0.8.0 にアップデートしました</a></li>
-      <li><span class="sp-date">2026.09.09</span><span class="sp-pill">お知らせ</span><a href="#">資料集を公開しました</a></li>
+      <li><span class="sp-date">2026/10/10</span><span class="sp-pill sp-pill-update">更新履歴</span><a href="#">全国公益AIナビが 0.8.0 にアップデートしました</a></li>
+      <li><span class="sp-date">2026/09/09</span><span class="sp-pill">お知らせ</span><a href="#">資料集を公開しました</a></li>
     </ul>
     <h4 class="sp-year" style="margin-top: 48px;"><span class="sp-en">2025</span>年</h4>
     <ul class="sp-news">
-      <li><span class="sp-date">2025.07.01</span><span class="sp-pill">お知らせ</span><a href="#">全国公益AIナビβ版をリリースしました</a></li>
+      <li><span class="sp-date">2025/07/01</span><span class="sp-pill">お知らせ</span><a href="#">全国公益AIナビβ版をリリースしました</a></li>
     </ul>
     <p class="muted" style="margin-top: 10px;">絞り込みは切り替えるたびに URL が変わるリンク（<code class="tok">?category=update</code>。この見本では画面の中だけで切り替わる）。選んでいるものは Navy 700 の地・白文字。記事のあるカテゴリだけ出し、2つ未満なら出さない。年見出しは日本時間の公開年。カテゴリの列は 80px に固定して題の頭をそろえる。更新履歴のピルは Blue 100 の地・Navy 700 の文字（§17-9）。</p>
 
@@ -2637,9 +2670,134 @@
   </div>
 </section>
 
+<!-- ====== Section: 役割・フォーム・表記・ブラウザ (v1.6 §19) ====== -->
+<section class="ds" id="roles">
+  <div class="page">
+    <div class="ds-head">
+      <div>
+        <span class="ds-head-num">19</span>
+        <div class="ds-head-tag">Roles, Forms &amp; Wording</div>
+      </div>
+      <div>
+        <h2>役割・フォーム・表記</h2>
+        <p>色を役割の名前で指す決まりと、フォームの必須・エラー・送信完了、言葉と数字の書き方、見た目を確かめるブラウザをまとめました。色の値は増やしていません。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">色の役割の名前</h3>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="色の役割"><table class="ds-table">
+      <thead><tr><th>役割</th><th>変数</th><th>白い面</th><th>濃紺の面</th></tr></thead>
+      <tbody>
+        <tr><td>本文</td><td><code class="tok">--c-text</code></td><td><span class="role-dot" style="--c: var(--ink-900);"></span>Ink 900</td><td><span class="role-dot" style="--c: var(--white);"></span>白</td></tr>
+        <tr><td>見出し</td><td><code class="tok">--c-heading</code></td><td><span class="role-dot" style="--c: var(--navy-800);"></span>Navy 800</td><td><span class="role-dot" style="--c: var(--white);"></span>白</td></tr>
+        <tr><td>補助の文字</td><td><code class="tok">--c-text-sub</code></td><td><span class="role-dot" style="--c: var(--ink-600);"></span>Ink 600</td><td><span class="role-dot" style="--c: var(--blue-200);"></span>Blue 200</td></tr>
+        <tr><td>リンク</td><td><code class="tok">--c-link</code></td><td><span class="role-dot" style="--c: var(--navy-600);"></span>Navy 600</td><td><span class="role-dot" style="--c: var(--blue-200);"></span>Blue 200</td></tr>
+        <tr><td>リンクの hover</td><td><code class="tok">--c-link-hover</code></td><td><span class="role-dot" style="--c: var(--navy-800);"></span>Navy 800</td><td><span class="role-dot" style="--c: var(--white);"></span>白</td></tr>
+        <tr><td>主な操作の地</td><td><code class="tok">--c-action</code></td><td><span class="role-dot" style="--c: var(--blue-600);"></span>Blue 600</td><td><span class="role-dot" style="--c: var(--blue-600);"></span>Blue 600</td></tr>
+        <tr><td>主な操作の地の hover</td><td><code class="tok">--c-action-hover</code></td><td><span class="role-dot" style="--c: var(--navy-700);"></span>Navy 700</td><td><span class="role-dot" style="--c: var(--navy-700);"></span>Navy 700</td></tr>
+        <tr><td>主な操作の文字</td><td><code class="tok">--c-on-action</code></td><td><span class="role-dot" style="--c: var(--white);"></span>白</td><td><span class="role-dot" style="--c: var(--white);"></span>白</td></tr>
+        <tr><td>面</td><td><code class="tok">--c-surface</code></td><td><span class="role-dot" style="--c: var(--white);"></span>白</td><td>—</td></tr>
+        <tr><td>一段沈めた面</td><td><code class="tok">--c-surface-sub</code></td><td><span class="role-dot" style="--c: var(--ink-50);"></span>Ink 50</td><td>—</td></tr>
+        <tr><td>区切りの線</td><td><code class="tok">--c-line</code></td><td><span class="role-dot" style="--c: var(--ink-200);"></span>Ink 200</td><td>—</td></tr>
+        <tr><td>入力欄の枠</td><td><code class="tok">--c-line-control</code></td><td><span class="role-dot" style="--c: var(--ink-500);"></span>Ink 500</td><td>—</td></tr>
+        <tr><td>フォーカスの線</td><td><code class="tok">--c-focus</code></td><td><span class="role-dot" style="--c: var(--blue-600);"></span>Blue 600</td><td><span class="role-dot" style="--c: var(--blue-300);"></span>Blue 300</td></tr>
+        <tr><td>注意</td><td><code class="tok">--c-caution</code></td><td><span class="role-dot" style="--c: var(--orange-700);"></span>Orange 700</td><td>—</td></tr>
+        <tr><td>エラー</td><td><code class="tok">--c-error</code></td><td><span class="role-dot" style="--c: var(--danger);"></span>Danger</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top: 10px;">部品は役割の名前で色を指し、濃紺の面では囲む要素に <code class="tok">.on-dark</code> を付けて差し替える。「—」は濃紺の面に直接置かないもの。役割は増やさない（§19-1）。</p>
+
+    <h3 class="subhead">青みのある面の小さい文字</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>白と Ink 50 の単色なら Blue 600</h4>
+        <p><span class="eyebrow-en">Our Services</span></p>
+        <p style="margin-top: 8px;">白で 4.77:1、Ink 50 で 4.53:1。</p>
+      </div>
+      <div class="card" style="background: linear-gradient(135deg, var(--blue-100), var(--white));">
+        <h4>薄い青やグラデーションの上は Navy 600</h4>
+        <p><span class="eyebrow-en" style="color: var(--navy-600);">Our Services</span></p>
+        <p style="margin-top: 8px;">Blue 100 の上で Blue 600 は 4.22:1、Navy 600 なら 7.23:1（§19-2）。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">フォームの必須・エラー・送信完了</h3>
+    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">空のまま「入力内容を送信する」を押すとエラーが、正しく入れると完了の表示が出ます。見本なので、入力した内容はどこにも送りません。</p>
+    <div class="card" id="demo-card">
+      <form id="demo-form" novalidate>
+        <div class="grid-2" style="gap: var(--s-5);">
+        <div class="field">
+          <label for="d1">法人名 <span class="req">必須</span></label>
+          <input id="d1" class="input" required autocomplete="off" data-empty="法人名を入力してください" aria-describedby="d1-err" />
+          <p class="field-error" id="d1-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d2">メールアドレス <span class="req">必須</span></label>
+          <span class="hint" id="d2-hint">確認のメールをお送りします</span>
+          <input id="d2" class="input" type="email" required autocomplete="off" data-empty="メールアドレスを入力してください" data-format="name@example.or.jp の形で入力してください" aria-describedby="d2-hint d2-err" />
+          <p class="field-error" id="d2-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d3">電話番号 <span class="opt">任意</span></label>
+          <input id="d3" class="input" type="tel" autocomplete="off" aria-describedby="d3-err" />
+          <p class="field-error" id="d3-err" hidden></p>
+        </div>
+          <div style="align-self: end;"><button class="btn btn-primary">入力内容を送信する</button></div>
+        </div>
+      </form>
+      <div class="form-done" id="demo-done" hidden>
+        <h4 tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>お問合せを受け付けました</h4>
+        <p>ご入力のメールアドレスに、確認のメールをお送りします。担当者が内容を確かめ、あらためてご連絡します。</p>
+        <p>メールが届かないときは、迷惑メールのフォルダもご確認ください。</p>
+        <button type="button" class="btn btn-outline">見本を最初に戻す</button>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top: var(--s-5);">
+      <div class="card">
+        <h4>必須と任意は全項目に文字で</h4>
+        <p>「*」や色だけで示さない。必須は Navy 700 の地で、<strong>赤はエラーのために空けておく</strong>。</p>
+      </div>
+      <div class="card">
+        <h4>エラーは直し方を書く</h4>
+        <p>枠は Danger の 2px、文は欄のすぐ下に「!」の印つきで。欄を離れたときと送信のときに出し、<strong>入力した内容は消さない</strong>。</p>
+      </div>
+      <div class="card">
+        <h4>完了は画面で伝える</h4>
+        <p>受け付けたこと、次に起きること、届かないときの順に書く。消えてしまう短い知らせにしない。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">表記</h3>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="表記"><table class="ds-table">
+      <thead><tr><th>対象</th><th>書き方</th><th>例</th></tr></thead>
+      <tbody>
+        <tr><td>言葉</td><td>「お問合せ」「お申込み」「資料請求」。動詞は「申し込む」「資料を請求する」</td><td>お問合せ</td></tr>
+        <tr><td>ボタン・リンク</td><td>押すと何が起きるかを書く。「こちら」「送信」だけにしない</td><td>資料を請求する</td></tr>
+        <tr><td>文の中の日付</td><td>年月日。曜日は全角の丸括弧</td><td>2026年12月27日（日）</td></tr>
+        <tr><td>一覧・見出し帯の日付</td><td>スラッシュ区切り・2桁にそろえる</td><td><span class="sp-date">2026/04/08</span></td></tr>
+        <tr><td>時刻と時間帯</td><td>24時間の表記。間は波ダッシュ</td><td>平日 9:00〜17:00</td></tr>
+        <tr><td>金額</td><td>半角・3桁ごとにカンマ。税込か税別かを必ず書く</td><td>6,000円（税込）</td></tr>
+        <tr><td>入力例</td><td>「例）」で始める</td><td>例）公益財団法人 〇〇</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="subhead">見た目を確かめるブラウザ</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Edge と Chrome を基準にする</h4>
+        <p>公益法人の担当者は Windows の Edge で見ることが多いと見込み、<strong>まず Edge</strong>、次に Chrome で確かめる。PC 幅・768px・スマートフォン幅と、Edge の 200% 拡大を見る。Safari は基準にしない。</p>
+      </div>
+      <div class="card">
+        <h4>Windows で変わる所に頼らない</h4>
+        <p>スクロールバーが幅を取るので <code class="tok">100vw</code> を使わない。コントラスト テーマでは背景色・影・グラデーションが消えるので、ボタンの枠とフォーカスの <code class="tok">outline</code> を残す（§19-5）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="doc-foot">
   <div class="page">
-    <p>© <strong>全国公益法人協会</strong> · Design System v1.5 — Updated 2026.12<br/>
+    <p>© <strong>全国公益法人協会</strong> · Design System v1.6 — Updated 2026.12<br/>
     本書はブランド資産の使用方針をまとめたガイドラインです。Web・印刷物の制作時はかならず本書を参照してください。</p>
   </div>
 </footer>
@@ -2647,6 +2805,31 @@
 <script>
   // 見本のリンク（href="#"）は移動させない
   document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+
+  // フォームの見本（§19-3）。どこにも送らない
+  const form = document.querySelector('#demo-form'), done = document.querySelector('#demo-done');
+  const check = input => {
+    const v = input.validity, box = document.getElementById(input.id + '-err');
+    const text = v.valueMissing ? input.dataset.empty : v.valid ? '' : input.dataset.format;
+    box.textContent = text; box.hidden = !text;
+    text ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+    return !text;
+  };
+  const inputs = [...form.querySelectorAll('input')];
+  // 欄を離れたときに調べる。空のまま通り過ぎただけでは出さず、出ているエラーは直したらすぐ消す
+  inputs.forEach(i => {
+    i.addEventListener('blur', () => { if (i.value) check(i); });
+    i.addEventListener('input', () => { if (i.hasAttribute('aria-invalid') && i.validity.valid) check(i); });
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = inputs.filter(i => !check(i));
+    if (bad.length) return bad[0].focus();
+    form.hidden = true; done.hidden = false; done.querySelector('h4').focus();
+  });
+  done.querySelector('button').addEventListener('click', () => {
+    form.reset(); done.hidden = true; form.hidden = false; inputs[0].focus();
+  });
 
   // 絞り込みの見本。選んだものを現在地にし、行と年見出しを出し分ける
   const filter = document.querySelector('.sp-filter');
