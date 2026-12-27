@@ -384,7 +384,7 @@
   .ts-small { font-size: 13px; line-height: 1.7; color: var(--ink-600); }
   .ts-en { font-family: var(--ff-en); font-size: 28px; font-weight: 700; letter-spacing: .04em; color: var(--navy-700); }
   .ts-serif { font-family: var(--ff-jp-serif); font-size: 44px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; color: var(--navy-900); }
-  .ts-body15 { font-size: 15px; line-height: 1.8; color: var(--ink-700); }
+  .ts-body16 { font-size: 16px; line-height: 1.8; color: var(--ink-700); }
   .ts-small14 { font-size: 14px; line-height: 1.8; color: var(--ink-600); }
   /* AA 補正表 */
   .ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; border: 1px solid var(--ink-200); border-radius: var(--r-md); overflow: hidden; }
@@ -912,9 +912,9 @@
   .sp-meta { margin-top: 16px; font-size: 14px; color: var(--ink-600); }
   .sp-date { font-family: var(--ff-en); font-size: 14px; color: var(--ink-600); font-variant-numeric: tabular-nums; }
   .sp-pill { display: inline-block; justify-self: start; border-radius: var(--r-pill); background: var(--navy-700); color: #fff; font-size: 12px; font-weight: 500; padding: 2px 12px; }
-  .sp-prose { padding: 8px 28px 24px; font-size: 15px; line-height: 1.8; color: var(--ink-800); font-feature-settings: normal; }
+  .sp-prose { padding: 8px 28px 24px; font-size: 16px; line-height: 1.8; color: var(--ink-800); font-feature-settings: normal; }
   .sp-prose h2 { font-size: 22px; line-height: 1.5; color: var(--navy-800); margin: 1.4em 0 .9em; padding-bottom: .45em; border-bottom: 1px solid var(--ink-200); }
-  .sp-prose h3 { font-size: 17px; line-height: 1.6; color: var(--navy-700); margin: 2em 0 .6em; }
+  .sp-prose h3 { font-size: 18px; line-height: 1.6; color: var(--navy-700); margin: 2em 0 .6em; }
   .sp-prose h4 { font-size: 16px; font-weight: 700; color: var(--navy-800); margin: 1.75em 0 .5em; padding: .35em .75em; background: var(--ink-100); border-left: 3px solid var(--navy-700); border-radius: 0 4px 4px 0; }
   .sp-prose p { margin: 0 0 1em; }
   .sp-prose a { color: var(--navy-600); text-decoration: underline; text-underline-offset: 3px; }
@@ -939,7 +939,7 @@
   .sp-news-fixed li { grid-template-columns: 110px 80px 1fr; }
   .sp-pill-update { background: var(--blue-100); color: var(--navy-700); }
   .sp-kv { max-width: 880px; overflow-x: auto; border: 1px solid var(--ink-200); border-radius: var(--r-lg); }
-  .sp-kv table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sp-kv table { width: 100%; border-collapse: collapse; font-size: 16px; }
   .sp-kv tr + tr { border-top: 1px solid var(--ink-200); }
   .sp-kv th { width: 25%; white-space: nowrap; background: var(--ink-50); color: var(--navy-800); font-weight: 500; text-align: left; vertical-align: top; padding: 16px 24px; }
   .sp-kv td { padding: 16px 24px; color: var(--ink-800); }
@@ -989,7 +989,7 @@
 <!-- ===== Doc hero ===== -->
 <header class="doc-hero">
   <div class="page doc-hero-inner">
-    <div class="doc-hero-eyebrow">Design System v1.4</div>
+    <div class="doc-hero-eyebrow">Design System v1.5</div>
     <h1>信頼を<br/><span class="accent">よりモダンに</span>伝える</h1>
     <p>全国公益法人協会のブランド資産を、上品な<strong>ミディアムブルー</strong>とクールグレーで再定義したデザインシステムです。Web・印刷物・広報物まで、一貫した佇まいで「公益・一般法人の心強いミカタ」を表現します。</p>
     <div class="doc-hero-meta">
@@ -1303,7 +1303,7 @@
       </div>
       <div>
         <h2>タイポグラフィ</h2>
-        <p>和文は <code class="tok">Noto Sans JP</code>、ヒーローのキャッチだけ <code class="tok">Noto Serif JP</code>、欧文・算用数字は <code class="tok">Inter</code> の3書体。本文は <strong>15px・行送り1.8</strong> が基準（v1.3 で実測値に改訂）。見出しは太さを盛らず、<strong>Navy の濃さの段</strong>でリズムを作ります。</p>
+        <p>和文は <code class="tok">Noto Sans JP</code>、ヒーローのキャッチだけ <code class="tok">Noto Serif JP</code>、欧文・算用数字は <code class="tok">Inter</code> の3書体。本文は <strong>16px・行送り1.8</strong> が基準（v1.5 で 15px から改訂。§18）。見出しは太さを盛らず、<strong>Navy の濃さの段</strong>でリズムを作ります。</p>
       </div>
     </div>
 
@@ -1330,8 +1330,8 @@
           <div class="type-sample ts-lead">公益認定基準への適合、定期提出書類の整備、評議員会・理事会の運営まで、 全国公益法人協会が伴走します。</div>
         </div>
         <div class="type-row">
-          <div class="type-tag"><b>Body</b><span>Noto Sans JP / 400</span><br/><span class="px">15 / 1.8</span></div>
-          <div class="type-sample ts-body15">公益法人の運営は、関連法令の改正や行政庁の運用指針により毎年のように要点が更新されます。当協会では、最新の通達・運用事例を踏まえ、書類整備から会議運営、税務対応までを一気通貫で支援しています。</div>
+          <div class="type-tag"><b>Body</b><span>Noto Sans JP / 400</span><br/><span class="px">16 / 1.8（v1.5）</span></div>
+          <div class="type-sample ts-body16">公益法人の運営は、関連法令の改正や行政庁の運用指針により毎年のように要点が更新されます。当協会では、最新の通達・運用事例を踏まえ、書類整備から会議運営、税務対応までを一気通貫で支援しています。</div>
         </div>
         <div class="type-row">
           <div class="type-tag"><b>Small / Caption</b><span>Noto Sans JP / 400</span><br/><span class="px">14 / 1.8 — 色は Ink 600</span></div>
@@ -2432,7 +2432,7 @@
       </div>
       <div>
         <h2>下層ページの規定</h2>
-        <p>財団サイト（koueki.or.jp）の下層ページを部品で組み直したときに確定した規定です（v1.4）。見出し帯・記事本文・一覧・表・埋め込みの形を、ここに並べた見本のとおりにそろえます。</p>
+        <p>財団サイト（koueki.or.jp）の下層ページを部品で組み直したときに確定した規定です（v1.4。本文と h3 の大きさは v1.5）。見出し帯・記事本文・一覧・表・埋め込みの形を、ここに並べた見本のとおりにそろえます。</p>
       </div>
     </div>
 
@@ -2456,7 +2456,7 @@
     <div class="grid-2 sp-stack">
       <div class="sp-frame sp-prose">
         <h2>第1章　総則</h2>
-        <p>本文は 15px・行送り 1.8・Ink 800。リンクは <a href="#">Navy 600 の下線</a>で、hover で Navy 800 になります。</p>
+        <p>本文は 16px・行送り 1.8・Ink 800（v1.5。§18）。リンクは <a href="#">Navy 600 の下線</a>で、hover で Navy 800 になります。</p>
         <h3>目的と事業</h3>
         <p>h3 は Navy 700。見出しは太さではなく Navy の濃さの段で分けます。</p>
         <h4>第3条（目的）</h4>
@@ -2470,7 +2470,7 @@
           <thead><tr><th>要素</th><th>規定</th></tr></thead>
           <tbody>
             <tr><td>h2</td><td>20 → 22px / Navy 800 / Ink 200 の 1px 下線</td></tr>
-            <tr><td>h3</td><td>17px / Navy 700</td></tr>
+            <tr><td>h3</td><td>18px / Navy 700（v1.5）</td></tr>
             <tr><td>h4</td><td>16px / Ink 100 地＋Navy 700 の 3px 縦線</td></tr>
             <tr><td>引用</td><td>Blue 300 の縦線・斜体なし・引用符なし</td></tr>
           </tbody>
@@ -2559,7 +2559,7 @@
 
 <footer class="doc-foot">
   <div class="page">
-    <p>© <strong>全国公益法人協会</strong> · Design System v1.4 — Updated 2026.12<br/>
+    <p>© <strong>全国公益法人協会</strong> · Design System v1.5 — Updated 2026.12<br/>
     本書はブランド資産の使用方針をまとめたガイドラインです。Web・印刷物の制作時はかならず本書を参照してください。</p>
   </div>
 </footer>

@@ -1,0 +1,226 @@
+{
+ "dic-pc": {
+  "15": {
+   "elements": 2,
+   "chars": 1047,
+   "lines": 22,
+   "perLine": 51.2,
+   "page": 2029,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 2,
+   "chars": 1047,
+   "lines": 23,
+   "perLine": 48,
+   "page": 2029,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://www.koueki.jp/dic/hieiri_020/",
+  "title": "委託事業 – 非営利用語辞典",
+  "top": 269
+ },
+ "dic-sp": {
+  "15": {
+   "elements": 2,
+   "chars": 1047,
+   "lines": 49,
+   "perLine": 22.3,
+   "page": 4051,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 2,
+   "chars": 1047,
+   "lines": 53,
+   "perLine": 20.9,
+   "page": 4255,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://www.koueki.jp/dic/hieiri_020/",
+  "title": "委託事業 – 非営利用語辞典",
+  "top": 229
+ },
+ "news-pc": {
+  "15": {
+   "elements": 4,
+   "chars": 353,
+   "lines": 9,
+   "perLine": 51.2,
+   "page": 1718,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 4,
+   "chars": 353,
+   "lines": 10,
+   "perLine": 48,
+   "page": 1767,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://koueki.or.jp/news/documents-index",
+  "title": "公益法人の実務資料インデックス（資料集）を公開しました。 | 全国公益支援財団",
+  "top": 228
+ },
+ "news-sp": {
+  "15": {
+   "elements": 4,
+   "chars": 353,
+   "lines": 17,
+   "perLine": 22.3,
+   "page": 2609,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 4,
+   "chars": 353,
+   "lines": 19,
+   "perLine": 20.9,
+   "page": 2700,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://koueki.or.jp/news/documents-index",
+  "title": "公益法人の実務資料インデックス（資料集）を公開しました。 | 全国公益支援財団",
+  "top": 249
+ },
+ "lp-pc": {
+  "15": {
+   "elements": 14,
+   "chars": 690,
+   "lines": 23,
+   "perLine": 49.4,
+   "page": 9766,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 14,
+   "chars": 690,
+   "lines": 23,
+   "perLine": 46.3,
+   "page": 9785,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://lp.koueki.jp/mag/",
+  "title": "『月刊公益』定期購読のご案内｜財団・社団法人の現場で役立つ専門誌 - 全国公益法人協会",
+  "top": 3782
+ },
+ "lp-sp": {
+  "15": {
+   "elements": 14,
+   "chars": 690,
+   "lines": 39,
+   "perLine": 20.5,
+   "page": 12469,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 14,
+   "chars": 690,
+   "lines": 39,
+   "perLine": 19.3,
+   "page": 12537,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://lp.koueki.jp/mag/",
+  "title": "『月刊公益』定期購読のご案内｜財団・社団法人の現場で役立つ専門誌 - 全国公益法人協会",
+  "top": 4490
+ },
+ "blog-pc": {
+  "15": {
+   "elements": 67,
+   "chars": 3249,
+   "lines": 102,
+   "perLine": 54.7,
+   "page": 15130,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 67,
+   "chars": 3249,
+   "lines": 103,
+   "perLine": 51.3,
+   "page": 15358,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://www.koueki.jp/blog/koeki-syadan-basics/",
+  "title": "公益社団法人とは？制度の基本から設立・運営、2025年改正までわかりやすく解説 | じぶんでできる公益法人",
+  "top": 1652
+ },
+ "blog-sp": {
+  "15": {
+   "elements": 67,
+   "chars": 3249,
+   "lines": 186,
+   "perLine": 22.3,
+   "page": 20523,
+   "overflow": 0,
+   "sizes": [
+    "15px"
+   ]
+  },
+  "16": {
+   "elements": 67,
+   "chars": 3249,
+   "lines": 200,
+   "perLine": 20.9,
+   "page": 21281,
+   "overflow": 0,
+   "sizes": [
+    "16px"
+   ]
+  },
+  "status": 200,
+  "url": "https://www.koueki.jp/blog/koeki-syadan-basics/",
+  "title": "公益社団法人とは？制度の基本から設立・運営、2025年改正までわかりやすく解説 | じぶんでできる公益法人",
+  "top": 1648
+ }
+}
