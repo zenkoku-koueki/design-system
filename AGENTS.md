@@ -11,6 +11,7 @@
 更新するときに触る箇所:
 
 - [ ] `DESIGN.md` の該当章（既存本文は書き換えず**章を足す**。§03 のみ例外的に本文を改訂した）
+- [ ] `DESIGN.md` 巻末の「CSS Tokens — 一覧」（値を補正したとき。この一覧だけは**その場で現行値に直す**）
 - [ ] `styleguide.html` の `:root` トークン
 - [ ] `styleguide.html` の該当セクション（該当する見本・表・サンプル）
 - [ ] 版表記 **3か所**: `styleguide.html` のヒーロー（`doc-hero-eyebrow`）、同フッター、`README.md` の版の表
