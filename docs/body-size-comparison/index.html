@@ -10,17 +10,17 @@ main{max-width:1344px;margin:0 auto;padding:48px 32px 96px}@media(max-width:767p
 h1{font-size:32px;line-height:1.3;color:var(--navy-800);margin:0 0 16px}h2{font-size:24px;line-height:1.4;color:var(--navy-800);margin:72px 0 4px;padding-top:24px;border-top:1px solid var(--ink-200)}h3{font-size:18px;color:var(--navy-700);margin:32px 0 12px}
 main>p,main>ul{max-width:768px}a{color:var(--navy-600)}.src{margin:0;font-size:14px;color:var(--ink-600);overflow-wrap:anywhere}
 :focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
-.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:820px}th,td{border-bottom:1px solid var(--ink-200);padding:8px 16px;text-align:left}th{background:var(--ink-50);color:var(--navy-800)}td:nth-child(n+3){font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
-.pair{display:flex;gap:32px;overflow-x:auto;padding-bottom:8px}figure{margin:0;flex:none}figcaption,.cap{font-size:14px;font-weight:700;color:var(--navy-700);margin:0 0 8px}img{display:block;border:1px solid var(--ink-200);max-width:none;height:auto}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:16px;min-width:860px}th,td{border-bottom:1px solid var(--ink-200);padding:8px 16px;text-align:left}th{background:var(--ink-50);color:var(--navy-800)}td:nth-child(n+3){font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+.pair{display:flex;gap:32px;overflow-x:auto;padding-bottom:8px}figure{margin:0;flex:none}figcaption,.cap{font-size:14px;font-weight:700;color:var(--navy-700);margin:0 0 8px}img{display:block;outline:1px solid var(--ink-200);outline-offset:-1px;max-width:none;height:auto}
 .scroll{overflow-x:auto}.flip[data-s="15"] .s16,.flip[data-s="16"] .s15{display:none}.sw{position:sticky;top:0;z-index:1;background:#fff;display:flex;gap:8px;padding:8px 0}
 button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink-200);background:#fff;color:var(--navy-700);font:700 15px/1 "Noto Sans JP",sans-serif;cursor:pointer}button[aria-pressed=true]{background:var(--navy-700);color:#fff}
-.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media(max-width:900px){.arts{grid-template-columns:1fr}}.art{border:1px solid var(--ink-200);border-radius:16px;padding:24px}.art h4{line-height:1.6;color:var(--navy-700);margin:0 0 8px}.art p{margin:0}.art .cap{margin-bottom:16px;color:var(--ink-600)}
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media(max-width:900px){.arts{grid-template-columns:1fr}}.art{border:1px solid var(--ink-200);border-radius:16px;padding:24px}.art h3{line-height:1.6;color:var(--navy-700);margin:0 0 8px}.art p{margin:0}.art .cap{margin-bottom:16px;color:var(--ink-600)}
 </style></head><body><main>
 <h1>本文サイズの比較見本 15px と 16px</h1>
 <p><strong>この比較をもとに、本文 16px・記事の h3 18px に決めました</strong>（Design System v1.5 §18）。</p>
 <p>公開中の4ページで、本文だけを 15px から 16px に変えた画面です。行送りの比率・見出し・列の幅・ボタン・日付や注記の大きさは変えていません。画像は 100% の表示で実寸になります。</p>
 <h2>測った値</h2>
-<div class="tw"><table><thead><tr><th>画面</th><th>ページ</th><th>1行の文字数</th><th>本文の行数</th><th>ページの高さ（px）</th><th>高さの差</th></tr></thead><tbody>
+<div class="tw" tabindex="0" role="region" aria-label="測った値の表"><table><thead><tr><th>画面</th><th>ページ</th><th>1行の文字数</th><th>本文の行数</th><th>ページの高さ（px）</th><th>高さの差</th></tr></thead><tbody>
 <tr><td>PC 1280px</td><td>お知らせ</td><td>51 → 48</td><td>9 → 10</td><td>1,718 → 1,767</td><td>+2.9%</td></tr>
 <tr><td>PC 1280px</td><td>用語辞典</td><td>51 → 48</td><td>22 → 23</td><td>2,029 → 2,029</td><td>+0.0%</td></tr>
 <tr><td>PC 1280px</td><td>じぶんでできる公益法人の記事</td><td>55 → 51</td><td>102 → 103</td><td>15,130 → 15,358</td><td>+1.5%</td></tr>
@@ -28,17 +28,17 @@ button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(-
 <tr><td>スマートフォン 375px</td><td>お知らせ</td><td>22 → 21</td><td>17 → 19</td><td>2,609 → 2,700</td><td>+3.5%</td></tr>
 <tr><td>スマートフォン 375px</td><td>用語辞典</td><td>22 → 21</td><td>49 → 53</td><td>4,051 → 4,255</td><td>+5.0%</td></tr>
 <tr><td>スマートフォン 375px</td><td>じぶんでできる公益法人の記事</td><td>22 → 21</td><td>186 → 200</td><td>20,523 → 21,281</td><td>+3.7%</td></tr>
-<tr><td>スマートフォン 375px</td><td>月刊公益の LP</td><td>20 → 19</td><td>39 → 39</td><td>12,469 → 12,537</td><td>+0.5%</td></tr>
+<tr><td>スマートフォン 375px</td><td>月刊公益の LP</td><td>21 → 19</td><td>39 → 39</td><td>12,469 → 12,537</td><td>+0.5%</td></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:12px">2026年12月27日に測定。1行の文字数は 80 字を超える段落の「列の幅 ÷ 文字サイズ」の中央値。行数は 15px で組まれている本文の合計。どのページも横のはみ出しは出なかった。用語辞典の PC は右の列の方が長いので、ページの高さは変わらない。</p>
+<p class="src" style="margin-top:12px">2026年12月27日に測定。1行の文字数は 80 字を超える段落の「列の幅 ÷ 文字サイズ」の中央値（小数は四捨五入）。行数は 15px で組まれている本文の合計。どのページも横のはみ出しは出なかった。用語辞典の PC は右の列の方が長いので、ページの高さは変わらない。</p>
 <h2>小見出しとの差</h2>
 <p>記事本文の h3 は 17px なので、本文を 16px にすると差が 1px に縮みます。16px にする場合は h3 を 18px に上げる案を並べました。</p>
-<div class="arts"><div class="art"><p class="cap">変更前：h3 17px・本文 15px</p><div style="font-size:15px"><h4 style="font-size:17px">そもそも「社団法人」とは</h4><p>公益社団法人は、一般社団法人が公益認定法に基づいて行政庁の公益認定を受けた法人を指します。土台になるのは拠出された財産ではなく「人」（社員）の集まりで、目的は公益目的事業の継続です。</p></div></div><div class="art"><p class="cap">本文だけ：h3 17px・本文 16px</p><div style="font-size:16px"><h4 style="font-size:17px">そもそも「社団法人」とは</h4><p>公益社団法人は、一般社団法人が公益認定法に基づいて行政庁の公益認定を受けた法人を指します。土台になるのは拠出された財産ではなく「人」（社員）の集まりで、目的は公益目的事業の継続です。</p></div></div><div class="art"><p class="cap">採用：h3 18px・本文 16px</p><div style="font-size:16px"><h4 style="font-size:18px">そもそも「社団法人」とは</h4><p>公益社団法人は、一般社団法人が公益認定法に基づいて行政庁の公益認定を受けた法人を指します。土台になるのは拠出された財産ではなく「人」（社員）の集まりで、目的は公益目的事業の継続です。</p></div></div></div>
+<div class="arts"><div class="art"><p class="cap">変更前：h3 17px・本文 15px</p><div style="font-size:15px"><h3 style="font-size:17px">そもそも「社団法人」とは</h3><p>公益社団法人は、一般社団法人が公益認定法に基づいて行政庁の公益認定を受けた法人を指します。土台になるのは拠出された財産ではなく「人」（社員）の集まりで、目的は公益目的事業の継続です。</p></div></div><div class="art"><p class="cap">本文だけ：h3 17px・本文 16px</p><div style="font-size:16px"><h3 style="font-size:17px">そもそも「社団法人」とは</h3><p>公益社団法人は、一般社団法人が公益認定法に基づいて行政庁の公益認定を受けた法人を指します。土台になるのは拠出された財産ではなく「人」（社員）の集まりで、目的は公益目的事業の継続です。</p></div></div><div class="art"><p class="cap">採用：h3 18px・本文 16px</p><div style="font-size:16px"><h3 style="font-size:18px">そもそも「社団法人」とは</h3><p>公益社団法人は、一般社団法人が公益認定法に基づいて行政庁の公益認定を受けた法人を指します。土台になるのは拠出された財産ではなく「人」（社員）の集まりで、目的は公益目的事業の継続です。</p></div></div></div>
 <section id="news">
 <h2>お知らせ</h2>
 <p class="src">財団サイト：<a href="https://koueki.or.jp/news/documents-index">https://koueki.or.jp/news/documents-index</a></p>
 <h3>スマートフォン 375px（並べて比較）</h3>
-<div class="pair"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/news-sp-15.jpg" width="375" height="900" loading="lazy" alt="お知らせ・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/news-sp-16.jpg" width="375" height="900" loading="lazy" alt="お知らせ・本文 16px の画面"></figure></div>
+<div class="pair" tabindex="0" role="region" aria-label="お知らせのスマートフォン画面の比較"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/news-sp-15.jpg" width="375" height="900" loading="lazy" alt="お知らせ・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/news-sp-16.jpg" width="375" height="900" loading="lazy" alt="お知らせ・本文 16px の画面"></figure></div>
 <h3>PC 1280px（切り替えて比較）</h3>
 <div class="flip" data-s="15"><div class="sw" role="group" aria-label="お知らせの本文サイズ"><button type="button" aria-pressed="true" data-v="15">変更前 15px</button><button type="button" aria-pressed="false" data-v="16">変更後 16px</button></div><div class="scroll" tabindex="0" role="region" aria-label="お知らせの PC 画面"><img class="s15" src="shots/news-pc-15.jpg" width="1280" height="660" loading="lazy" alt="お知らせ・本文 15px の画面"><img class="s16" src="shots/news-pc-16.jpg" width="1280" height="660" loading="lazy" alt="お知らせ・本文 16px の画面"></div></div>
 </section>
@@ -46,7 +46,7 @@ button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(-
 <h2>用語辞典</h2>
 <p class="src">協会サイト：<a href="https://www.koueki.jp/dic/hieiri_020/">https://www.koueki.jp/dic/hieiri_020/</a></p>
 <h3>スマートフォン 375px（並べて比較）</h3>
-<div class="pair"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/dic-sp-15.jpg" width="375" height="1300" loading="lazy" alt="用語辞典・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/dic-sp-16.jpg" width="375" height="1300" loading="lazy" alt="用語辞典・本文 16px の画面"></figure></div>
+<div class="pair" tabindex="0" role="region" aria-label="用語辞典のスマートフォン画面の比較"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/dic-sp-15.jpg" width="375" height="1300" loading="lazy" alt="用語辞典・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/dic-sp-16.jpg" width="375" height="1300" loading="lazy" alt="用語辞典・本文 16px の画面"></figure></div>
 <h3>PC 1280px（切り替えて比較）</h3>
 <div class="flip" data-s="15"><div class="sw" role="group" aria-label="用語辞典の本文サイズ"><button type="button" aria-pressed="true" data-v="15">変更前 15px</button><button type="button" aria-pressed="false" data-v="16">変更後 16px</button></div><div class="scroll" tabindex="0" role="region" aria-label="用語辞典の PC 画面"><img class="s15" src="shots/dic-pc-15.jpg" width="1280" height="850" loading="lazy" alt="用語辞典・本文 15px の画面"><img class="s16" src="shots/dic-pc-16.jpg" width="1280" height="850" loading="lazy" alt="用語辞典・本文 16px の画面"></div></div>
 </section>
@@ -54,7 +54,7 @@ button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(-
 <h2>じぶんでできる公益法人の記事</h2>
 <p class="src">協会サイト：<a href="https://www.koueki.jp/blog/koeki-syadan-basics/">https://www.koueki.jp/blog/koeki-syadan-basics/</a></p>
 <h3>スマートフォン 375px（並べて比較）</h3>
-<div class="pair"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/blog-sp-15.jpg" width="375" height="1300" loading="lazy" alt="じぶんでできる公益法人の記事・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/blog-sp-16.jpg" width="375" height="1300" loading="lazy" alt="じぶんでできる公益法人の記事・本文 16px の画面"></figure></div>
+<div class="pair" tabindex="0" role="region" aria-label="じぶんでできる公益法人の記事のスマートフォン画面の比較"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/blog-sp-15.jpg" width="375" height="1300" loading="lazy" alt="じぶんでできる公益法人の記事・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/blog-sp-16.jpg" width="375" height="1300" loading="lazy" alt="じぶんでできる公益法人の記事・本文 16px の画面"></figure></div>
 <h3>PC 1280px（切り替えて比較）</h3>
 <div class="flip" data-s="15"><div class="sw" role="group" aria-label="じぶんでできる公益法人の記事の本文サイズ"><button type="button" aria-pressed="true" data-v="15">変更前 15px</button><button type="button" aria-pressed="false" data-v="16">変更後 16px</button></div><div class="scroll" tabindex="0" role="region" aria-label="じぶんでできる公益法人の記事の PC 画面"><img class="s15" src="shots/blog-pc-15.jpg" width="1280" height="1050" loading="lazy" alt="じぶんでできる公益法人の記事・本文 15px の画面"><img class="s16" src="shots/blog-pc-16.jpg" width="1280" height="1050" loading="lazy" alt="じぶんでできる公益法人の記事・本文 16px の画面"></div></div>
 </section>
@@ -62,7 +62,7 @@ button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(-
 <h2>月刊公益の LP</h2>
 <p class="src">協会サイト：<a href="https://lp.koueki.jp/mag/">https://lp.koueki.jp/mag/</a></p>
 <h3>スマートフォン 375px（並べて比較）</h3>
-<div class="pair"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/lp-sp-15.jpg" width="375" height="1240" loading="lazy" alt="月刊公益の LP・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/lp-sp-16.jpg" width="375" height="1240" loading="lazy" alt="月刊公益の LP・本文 16px の画面"></figure></div>
+<div class="pair" tabindex="0" role="region" aria-label="月刊公益の LPのスマートフォン画面の比較"><figure><figcaption>変更前 15px</figcaption><img class="s15" src="shots/lp-sp-15.jpg" width="375" height="1240" loading="lazy" alt="月刊公益の LP・本文 15px の画面"></figure><figure><figcaption>変更後 16px</figcaption><img class="s16" src="shots/lp-sp-16.jpg" width="375" height="1240" loading="lazy" alt="月刊公益の LP・本文 16px の画面"></figure></div>
 <h3>PC 1280px（切り替えて比較）</h3>
 <div class="flip" data-s="15"><div class="sw" role="group" aria-label="月刊公益の LPの本文サイズ"><button type="button" aria-pressed="true" data-v="15">変更前 15px</button><button type="button" aria-pressed="false" data-v="16">変更後 16px</button></div><div class="scroll" tabindex="0" role="region" aria-label="月刊公益の LPの PC 画面"><img class="s15" src="shots/lp-pc-15.jpg" width="1280" height="640" loading="lazy" alt="月刊公益の LP・本文 15px の画面"><img class="s16" src="shots/lp-pc-16.jpg" width="1280" height="640" loading="lazy" alt="月刊公益の LP・本文 16px の画面"></div></div>
 </section>

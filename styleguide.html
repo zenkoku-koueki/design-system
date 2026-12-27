@@ -90,12 +90,17 @@
     font-feature-settings: "palt" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    line-height: 1.7;
+    line-height: 1.8;
   }
   img { max-width: 100%; display: block; }
   /* フォーカスの線（§14-4・§17-10）。濃紺の面では Blue 300 */
   :focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
   .on-dark :focus-visible { outline-color: var(--blue-300); }
+  /* 動きを減らす設定では、浮き上がりと変化の時間をなくす（§14-4） */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover { transform: none; }
+  }
 
   /* ============ Page chrome ============ */
   .page {
@@ -115,7 +120,7 @@
   .doc-nav-inner {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 14px var(--s-6);
+    padding: 6px var(--s-6);
     display: flex;
     align-items: center;
     gap: var(--s-6);
@@ -127,6 +132,7 @@
     font-weight: 700;
     color: var(--navy-800);
     letter-spacing: .02em;
+    white-space: nowrap;
   }
   .doc-nav-brand-mark {
     width: 24px; height: 24px;
@@ -147,7 +153,9 @@
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
-    padding: 6px 2px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: none;
+    min-width: 44px; min-height: 44px;   /* §14-4 */
     border-bottom: 2px solid transparent;
     transition: color .15s, border-color .15s;
   }
@@ -244,7 +252,7 @@
     display: block;
     font-family: var(--ff-en);
     font-size: 13px;
-    color: var(--ink-400);
+    color: var(--ink-600);
     margin-bottom: 6px;
   }
   .ds-head h2 {
@@ -279,7 +287,22 @@
   @media (max-width: 900px) {
     .grid-2,.grid-3,.grid-4,.grid-6 { grid-template-columns: repeat(2, 1fr); }
     .ds-head { grid-template-columns: 1fr; gap: var(--s-4); }
+    .doc-nav-inner { flex-wrap: wrap; gap: 0 var(--s-6); }
+    .doc-nav-links { margin-left: 0; width: 100%; }
   }
+  .grid-2 > *, .grid-3 > *, .grid-4 > *, .grid-6 > * { min-width: 0; }
+  @media (max-width: 767px) {
+    .page { padding: 0 20px; }
+    .doc-nav-inner { padding: 6px 20px; }
+    .doc-nav-brand { font-size: 14px; }
+    section.ds { padding: 64px 0 24px; }
+    .ds-head h2 { font-size: 28px; }
+    /* 色・角丸・影・アイコンの小さな見本だけ2列、ほかは1列 */
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .grid-3:has(> .swatch), .grid-4:has(> .swatch, > .radius-card, > .shadow-card) { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* 狭い画面で中身だけを横にスクロールさせる入れ物（tabindex と名前を付けて使う） */
+  .scroll-x { overflow-x: auto; }
 
   /* ============ Color tokens ============ */
   .swatch {
@@ -306,11 +329,11 @@
     font-family: var(--ff-en);
   }
   .swatch-jp {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-600);
   }
   .swatch-hex {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-600);
     font-family: var(--ff-mono);
     margin-top: 4px;
@@ -318,16 +341,15 @@
   .swatch-tag {
     position: absolute;
     top: 10px; left: 10px;
-    background: rgba(255,255,255,.85);
+    background: var(--white);
     color: var(--navy-800);
     border-radius: var(--r-pill);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     padding: 3px 8px;
     font-family: var(--ff-en);
     letter-spacing: .05em;
   }
-  .swatch.dark .swatch-tag { background: rgba(255,255,255,.18); color: #fff; }
 
   .scale {
     display: grid;
@@ -343,16 +365,17 @@
     justify-content: flex-end;
     padding: 8px 6px;
     font-family: var(--ff-mono);
-    font-size: 10px;
-    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    color: var(--white);
   }
-  .scale > div.lt { color: var(--ink-700); }
+  .scale > div.lt { color: var(--ink-950); }
+  @media (max-width: 767px) { .scale { grid-template-columns: repeat(5, 1fr); } }
   .scale > div .v { font-weight: 600; }
   .scale-label {
     margin-top: 8px;
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-600);
     font-family: var(--ff-en);
   }
@@ -375,21 +398,29 @@
   .type-tag b { color: var(--navy-800); display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
   .type-tag .px { font-family: var(--ff-mono); }
   .type-sample { color: var(--navy-900); }
+  @media (max-width: 767px) { .type-row { grid-template-columns: 1fr; gap: 12px; } }
   .ts-display { font-size: 64px; font-weight: 900; line-height: 1.05; letter-spacing: -.015em; }
   .ts-h1 { font-size: 44px; font-weight: 700; line-height: 1.2; letter-spacing: -.005em; }
-  .ts-h2 { font-size: 32px; font-weight: 700; line-height: 1.3; }
-  .ts-h3 { font-size: 22px; font-weight: 700; line-height: 1.45; }
-  .ts-lead { font-size: 18px; line-height: 1.7; color: var(--ink-700); font-weight: 500; }
+  .ts-h2 { font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
+  .ts-h3 { font-size: 18px; font-weight: 700; line-height: 1.45; }
+  .ts-lead { font-size: 16px; line-height: 1.8; color: var(--ink-700); font-weight: 500; }
   .ts-body { font-size: 16px; line-height: 1.8; color: var(--ink-700); }
   .ts-small { font-size: 13px; line-height: 1.7; color: var(--ink-600); }
-  .ts-en { font-family: var(--ff-en); font-size: 28px; font-weight: 700; letter-spacing: .04em; color: var(--navy-700); }
+  .ts-en { font-family: var(--ff-en); font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: .04em; color: var(--navy-700); }
   .ts-serif { font-family: var(--ff-jp-serif); font-size: 44px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; color: var(--navy-900); }
   .ts-body16 { font-size: 16px; line-height: 1.8; color: var(--ink-700); }
   .ts-small14 { font-size: 14px; line-height: 1.8; color: var(--ink-600); }
-  /* AA 補正表 */
-  .ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; border: 1px solid var(--ink-200); border-radius: var(--r-md); overflow: hidden; }
+  @media (max-width: 767px) {
+    .ts-display { font-size: 40px; }
+    .ts-h1 { font-size: 32px; }
+    .ts-h2 { font-size: 24px; }
+    .ts-serif { font-size: 32px; line-height: 1.45; }
+  }
+  /* 規定の値を並べる資料の表（14px。§18-3 の例外） */
+  .ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; border: 1px solid var(--ink-200); border-radius: var(--r-md); overflow: hidden; }
   .ds-table th, .ds-table td { padding: 10px 14px; border-bottom: 1px solid var(--ink-200); text-align: left; vertical-align: middle; line-height: 1.6; }
   .ds-table thead th { background: var(--navy-700); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .02em; border-bottom: none; }
+  @media (max-width: 767px) { .scroll-x > .ds-table { min-width: 600px; } }
   .ds-table tr:last-child td { border-bottom: none; }
   .ds-table td + td, .ds-table th + th { border-left: 1px solid var(--ink-200); }
   .ds-table thead th + th { border-left: 1px solid rgba(255,255,255,.15); }
@@ -399,8 +430,9 @@
   .chip-color { display: inline-flex; align-items: center; gap: 7px; font-family: var(--ff-mono); font-size: 12px; }
   .chip-color::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); border: 1px solid rgba(14,33,71,.12); }
   /* 写真上の白ハロのデモ */
-  .halo-demo { position: relative; height: 240px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--ink-200);
-    background: linear-gradient(115deg, #3E7BAF 0%, #5E9AC8 28%, #9CC3E0 52%, #DCEAF5 78%, #F4F8FC 100%); display: grid; align-content: center; padding: 0 28px; }
+  .halo-demo { position: relative; min-height: 240px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--ink-200);
+    background: linear-gradient(115deg, #3E7BAF 0%, #5E9AC8 28%, #9CC3E0 52%, #DCEAF5 78%, #F4F8FC 100%); display: grid; align-content: center; padding: 24px; }
+  @media (max-width: 767px) { .halo-demo .halo-text, .halo-demo .halo-plain { font-size: 22px; } }
   .halo-demo .halo-text { font-family: var(--ff-jp-serif); font-size: 26px; font-weight: 600; letter-spacing: .02em; line-height: 1.4; color: var(--navy-900);
     text-shadow: 0 0 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.9), 0 0 20px rgba(255,255,255,.75), 0 0 40px rgba(255,255,255,.55); }
   .halo-demo .halo-plain { font-family: var(--ff-jp-serif); font-size: 26px; font-weight: 600; letter-spacing: .02em; line-height: 1.4; color: var(--navy-900); }
@@ -465,17 +497,17 @@
     font-family: var(--ff-jp);
     font-weight: 700;
     border-radius: var(--r-pill);
+    min-height: 44px;
     padding: 14px 28px;
     cursor: pointer;
     text-decoration: none;
     border: 1px solid transparent;
     font-size: 15px;
     line-height: 1;
-    transition: transform .12s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    transition: box-shadow .15s ease, background .15s ease, color .15s ease;
     white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:active { transform: translateY(0); }
+  @media (max-width: 767px) { .btn { white-space: normal; line-height: 1.4; } }
   .btn-primary {
     background: var(--blue-600);
     color: var(--white);
@@ -487,7 +519,7 @@
     color: var(--white);
     box-shadow: 0 6px 14px rgba(27,63,119,.28);
   }
-  .btn-navy:hover { background: var(--navy-600); }
+  .btn-navy:hover { background: var(--navy-800); }
   .btn-outline {
     background: transparent;
     color: var(--navy-700);
@@ -501,12 +533,14 @@
   .btn-ghost:hover { background: var(--ink-200); }
   .btn-link {
     background: transparent;
-    color: var(--navy-700);
+    color: var(--navy-600);   /* §16-4・§17-10 */
     padding: 6px 0;
     border-radius: 0;
-    border-bottom: 2px solid var(--blue-400);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
   }
-  .btn-link:hover { color: var(--navy-700); }
+  .btn-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .btn-sm { padding: 9px 18px; font-size: 13px; }
   .btn-lg { padding: 18px 36px; font-size: 17px; }
 
@@ -520,8 +554,8 @@
     background: var(--navy-800);
     color: var(--white);
     border-radius: var(--r-pill);
-    padding: 9px 18px;
-    font-size: 13px;
+    padding: 7px 16px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: .02em;
   }
@@ -539,6 +573,14 @@
     background: var(--blue-300);
     border-radius: 50%;
   }
+  /* 状態のバッジ: 色だけに頼らず、チェック印と文字を併記する（§14-3） */
+  .badge-status {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--success); color: var(--white);
+    border-radius: var(--r-pill);
+    padding: 4px 12px; font-size: 12px; font-weight: 700;
+  }
+  .badge-status svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
   .eyebrow-en {
     font-family: var(--ff-en);
@@ -551,10 +593,10 @@
     align-items: center;
     gap: 12px;
   }
-  .eyebrow-en::before, .eyebrow-en::after {
-    content: ""; width: 22px; height: 1.5px; background: currentColor;
+  /* 先頭の短線は「歩みの線」と同じグラデーション（§3-4） */
+  .eyebrow-en::before {
+    content: ""; flex: none; width: 32px; height: 1px; background: linear-gradient(to right, var(--navy-700), var(--blue-300));
   }
-  .eyebrow-en.solo::after { display: none; }
 
   /* ============ Cards ============ */
   .card {
@@ -578,7 +620,7 @@
     font-size: 17px;
     color: var(--navy-900);
   }
-  .card p { margin: 0; color: var(--ink-600); font-size: 14px; }
+  .card p { margin: 0; color: var(--ink-600); font-size: 14px; line-height: 1.8; }   /* カードの短い説明は 14px（§18-3） */
 
   /* Stat card */
   .stat {
@@ -617,7 +659,7 @@
     appearance: none;
     width: 100%;
     background: var(--white);
-    border: 1.5px solid var(--ink-200);
+    border: 1.5px solid var(--ink-500);   /* 白地 3.76:1（§18-5） */
     border-radius: var(--r-sm);
     padding: 12px 14px;
     font: inherit;
@@ -625,29 +667,35 @@
     transition: border-color .15s, box-shadow .15s;
   }
   .input:focus, .select:focus, .textarea:focus {
-    outline: none;
+    outline: 2px solid transparent;   /* 強制カラーモードでは見える線になる */
     border-color: var(--blue-500);
     box-shadow: 0 0 0 4px rgba(47,139,210,.15);
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--ink-600); opacity: 1; }
+  .select {
+    padding-right: 40px; text-overflow: ellipsis;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B3F77' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px;
   }
   .textarea { min-height: 96px; resize: vertical; }
   .check {
     display: inline-flex; align-items: center; gap: 10px;
+    min-height: 44px;
     cursor: pointer;
     font-size: 14px;
   }
-  .check input { display: none; }
-  .check .box {
+  /* 本物のチェックボックスを残して見た目だけ変える。display: none にするとキーボードで操作できない */
+  .check input {
+    appearance: none; flex: none; margin: 0;
     width: 20px; height: 20px;
-    border: 1.5px solid var(--ink-300);
+    border: 1.5px solid var(--ink-500);
     border-radius: 5px;
+    background: var(--white);
     display: grid; place-items: center;
-    transition: all .15s;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
   }
-  .check input:checked + .box {
-    background: var(--blue-500);
-    border-color: var(--blue-500);
-  }
-  .check input:checked + .box::after {
+  .check input:checked { background: var(--blue-500); border-color: var(--blue-500); }
+  .check input:checked::after {
     content: "";
     width: 10px; height: 6px;
     border-left: 2px solid #fff;
@@ -670,9 +718,7 @@
     grid-template-columns: 1.2fr 1fr;
     min-height: 380px;
   }
-  @media (max-width: 800px) {
-    .hero-grid { grid-template-columns: 1fr; }
-  }
+  .hero-grid.is-even { grid-template-columns: 1fr 1fr; min-height: 320px; }
   .hero-text {
     padding: 56px 48px;
     position: relative;
@@ -698,8 +744,8 @@
     border: 1.5px solid var(--navy-700);
     color: var(--navy-800);
     border-radius: var(--r-pill);
-    padding: 8px 16px;
-    font-size: 13px;
+    padding: 7px 16px;
+    font-size: 12px;
     font-weight: 700;
   }
   .hero-en {
@@ -718,6 +764,7 @@
     letter-spacing: -.005em;
     color: var(--navy-900);
   }
+  .hero-title.is-sm { font-size: 40px; margin-top: 24px; }
   .hero-title .num {
     font-family: var(--ff-en);
     font-size: 0.85em;
@@ -749,13 +796,20 @@
     width: 80%; height: auto;
   }
 
+  @media (max-width: 800px) {
+    .hero-grid, .hero-grid.is-even { grid-template-columns: 1fr; }
+    .hero-text { padding: 72px 20px 40px; }
+    .hero-title, .hero-title.is-sm { font-size: 32px; line-height: 1.3; }
+    .hero-visual { border-left: none; border-top: 1px solid var(--ink-200); padding: 24px 0; }
+    .hero-visual svg { width: 60%; }
+  }
   .hero-stage-tag {
     position: absolute;
     top: 18px; right: 18px;
     background: var(--white);
     color: var(--navy-700);
     border: 1px solid var(--ink-200);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     border-radius: var(--r-pill);
     padding: 5px 11px;
@@ -773,7 +827,14 @@
     display: grid; place-items: center;
     position: relative;
   }
-  .logo-frame img { height: 64px; width: auto; }
+  /* ロゴは幅で指定して高さは比率に任せる（height を固定すると狭い画面で縦長に潰れる） */
+  .logo-img { width: 246px; max-width: 100%; height: auto; }
+  .logo-frame .logo-img { width: 328px; }
+  .logo-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .logo-fig figcaption { text-align: center; }
+  .logo-stage { flex: 1; min-height: 160px; border-radius: var(--r-md); padding: 20px; display: grid; place-items: center; }
+  .logo-stage.is-white { background: var(--white); border: 1px solid var(--ink-200); }
+  .logo-plate { background: var(--white); padding: 18px 24px; border-radius: 4px; box-shadow: var(--sh-2); }
   .clearspace {
     position: relative;
     background:
@@ -781,9 +842,10 @@
       linear-gradient(-45deg, transparent 47%, var(--blue-200) 47%, var(--blue-200) 53%, transparent 53%);
     background-size: 12px 12px;
     border: 1px dashed var(--blue-400);
-    padding: 56px;
+    padding: 40px;   /* 余白 x ＝ シンボルの高さ（ロゴの高さ 40px） */
+    display: grid; place-content: center; justify-self: center; align-self: center;
   }
-  .clearspace img { background: #fff; padding: 16px 24px; height: 56px; width: auto; border-radius: 4px; }
+  .clearspace .logo-img { width: 205px; }
   .clearspace .x {
     position: absolute;
     background: var(--navy-700);
@@ -816,6 +878,7 @@
   .do-card.do .preview { background: var(--white); }
   .do-card.bg .preview { background: var(--navy-800); }
   .do-card .preview img { height: 36px; width: auto; }
+  .do-card .preview img[src$=".svg"] { width: 200px; height: auto; }
   .do-card.distort .preview img { transform: scaleX(1.4); }
   .do-card.tint .preview img { filter: hue-rotate(45deg) saturate(1.5); }
   .do-card .label {
@@ -877,6 +940,16 @@
     pointer-events: none;
   }
 
+  /* ============ Contact block ============ */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 220px; }
+  .contact-grid > div { padding: 36px 40px; min-width: 0; }
+  .contact-tel { font-family: var(--ff-en); font-size: 36px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-grid > div { padding: 32px 20px; }
+    .contact-tel { font-size: 28px; }   /* §14-5 */
+  }
+
   /* ============ Footer ============ */
   footer.doc-foot {
     padding: 80px 0 60px;
@@ -889,7 +962,7 @@
   /* small helpers */
   .row-gap-3 { display: flex; flex-direction: column; gap: var(--s-3); }
   .row-gap-4 { display: flex; flex-direction: column; gap: var(--s-4); }
-  .muted { color: var(--ink-600); font-size: 13px; font-family: var(--ff-en); }
+  .muted { color: var(--ink-600); font-size: 14px; font-family: var(--ff-jp); }
   code.tok {
     font-family: var(--ff-mono);
     background: var(--ink-100);
@@ -901,7 +974,7 @@
 
   /* ===== §17 下層ページの見本 ===== */
   .sp-frame { border: 1px solid var(--ink-200); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
-  .sp-pagehead { background: var(--ink-50); border-bottom: 1px solid var(--ink-200); padding: 40px 32px; }
+  .sp-pagehead { background: var(--ink-50); border-bottom: 1px solid var(--ink-200); padding: 48px 32px; }
   .sp-pagehead + .sp-pagehead { border-top: 1px solid var(--ink-200); }
   .sp-crumb { font-size: 14px; color: var(--ink-600); }
   .sp-crumb a { color: inherit; text-decoration: none; }
@@ -913,30 +986,34 @@
   .sp-date { font-family: var(--ff-en); font-size: 14px; color: var(--ink-600); font-variant-numeric: tabular-nums; }
   .sp-pill { display: inline-block; justify-self: start; border-radius: var(--r-pill); background: var(--navy-700); color: #fff; font-size: 12px; font-weight: 500; padding: 2px 12px; }
   .sp-prose { padding: 8px 28px 24px; font-size: 16px; line-height: 1.8; color: var(--ink-800); font-feature-settings: normal; }
-  .sp-prose h2 { font-size: 22px; line-height: 1.5; color: var(--navy-800); margin: 1.4em 0 .9em; padding-bottom: .45em; border-bottom: 1px solid var(--ink-200); }
-  .sp-prose h3 { font-size: 18px; line-height: 1.6; color: var(--navy-700); margin: 2em 0 .6em; }
-  .sp-prose h4 { font-size: 16px; font-weight: 700; color: var(--navy-800); margin: 1.75em 0 .5em; padding: .35em .75em; background: var(--ink-100); border-left: 3px solid var(--navy-700); border-radius: 0 4px 4px 0; }
+  .sp-prose .p-h2 { font-size: 22px; line-height: 1.5; color: var(--navy-800); margin: 1.4em 0 .9em; padding-bottom: .45em; border-bottom: 1px solid var(--ink-200); }
+  .sp-prose .p-h3 { font-size: 18px; line-height: 1.6; color: var(--navy-700); margin: 2em 0 .6em; }
+  .sp-prose .p-h4 { font-size: 16px; font-weight: 700; color: var(--navy-800); margin: 1.75em 0 .5em; padding: .35em .75em; background: var(--ink-100); border-left: 3px solid var(--navy-700); border-radius: 0 4px 4px 0; }
   .sp-prose p { margin: 0 0 1em; }
   .sp-prose a { color: var(--navy-600); text-decoration: underline; text-underline-offset: 3px; }
   .sp-prose a:hover { color: var(--navy-800); }
   .sp-prose blockquote { margin: 1.4em 0 0; padding-left: 1em; border-left: 4px solid var(--blue-300); font-style: normal; }
-  .sp-news { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-200); border-bottom: 1px solid var(--ink-200); }
-  .sp-news li { display: grid; grid-template-columns: 110px auto 1fr; gap: 4px 24px; align-items: baseline; padding: 16px 0; }
+  .sp-news { list-style: none; max-width: 880px; margin: 0; padding: 0; border-top: 1px solid var(--ink-200); border-bottom: 1px solid var(--ink-200); }
+  .sp-news li { position: relative; display: grid; grid-template-columns: 110px 80px 1fr; gap: 4px 24px; align-items: baseline; padding: 16px 0; }
+  .sp-news li[hidden] { display: none; }
   .sp-news li + li { border-top: 1px solid var(--ink-200); }
   .sp-news a { color: var(--ink-900); text-decoration: none; line-height: 1.6; }
+  .sp-news a::after { content: ""; position: absolute; inset: 0; }   /* 行全体を押せるようにする（44px 以上） */
+  .sp-news.is-card { border: none; }
+  .sp-news.is-card li { padding: 16px 24px; }
+  .sp-news.is-stack li { display: block; }
   .sp-news a:hover { color: var(--navy-600); text-decoration: underline; }
   .sp-pager { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; padding: 16px 0; }
   .sp-pager a, .sp-pager .cur { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 0 12px; border-radius: var(--r-pill); font-family: var(--ff-en); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--navy-700); text-decoration: none; }
   .sp-pager a:hover { background: var(--ink-100); }
   .sp-pager .cur { background: var(--navy-700); color: #fff; }
-  .sp-pager .gap { min-width: 32px; text-align: center; color: var(--ink-500); }
+  .sp-pager .gap { min-width: 32px; text-align: center; color: var(--ink-600); }
   .sp-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
   .sp-filter a, .sp-filter span { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--ink-200); background: #fff; color: var(--ink-700); font-size: 14px; font-weight: 500; text-decoration: none; }
   .sp-filter a:hover { border-color: var(--navy-600); color: var(--navy-700); }
   .sp-filter .on { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
-  .sp-year { font-size: 14px; font-weight: 700; color: var(--ink-700); letter-spacing: .04em; margin-bottom: 12px; }
+  .sp-year { font-size: 14px; font-weight: 700; color: var(--ink-700); letter-spacing: .04em; margin: 0 0 12px; }
   .sp-en { font-family: var(--ff-en); font-variant-numeric: tabular-nums; }
-  .sp-news-fixed li { grid-template-columns: 110px 80px 1fr; }
   .sp-pill-update { background: var(--blue-100); color: var(--navy-700); }
   .sp-kv { max-width: 880px; overflow-x: auto; border: 1px solid var(--ink-200); border-radius: var(--r-lg); }
   .sp-kv table { width: 100%; border-collapse: collapse; font-size: 16px; }
@@ -947,10 +1024,9 @@
     .sp-pagehead { padding: 40px 20px; }
     .sp-h1 { font-size: 24px; }
     .sp-h1.is-article { font-size: 22px; line-height: 1.5; }
-    .sp-prose h2 { font-size: 20px; }
+    .sp-prose .p-h2 { font-size: 20px; }
     .sp-news li { grid-template-columns: auto 1fr; gap: 4px 16px; }
     .sp-news a { grid-column: span 2; }
-    .sp-news-fixed li { grid-template-columns: auto 1fr; }
     .sp-kv th, .sp-kv td { padding: 16px; }
     .sp-stack { grid-template-columns: 1fr; }
   }
@@ -1016,19 +1092,19 @@
 
     <div class="grid-2" style="align-items: stretch;">
       <div class="logo-frame">
-        <img src="assets/logo.png" alt="全国公益法人協会 ロゴ" />
+        <img class="logo-img" src="assets/logo.png" width="1600" height="312" alt="全国公益法人協会 ロゴ" />
       </div>
       <div class="motif">
         <div class="motif-grid"></div>
         <div style="position:relative">
-          <div class="eyebrow-en solo" style="color: var(--blue-300); margin-bottom: 16px;">Brand Voice</div>
+          <div class="eyebrow-en" style="color: var(--blue-200); margin-bottom: 16px;">Brand Voice</div>
           <h3>誠実 × 専門 × 親身</h3>
           <p>かしこまりすぎず、軽すぎない。専門家の信頼感と、運営担当者に寄り添う温度感を両立した文体・ビジュアルを目指します。一次情報の正確性を最優先しつつ、難解にせず「分かる言葉」で語ります。</p>
         </div>
       </div>
     </div>
 
-    <h4 class="subhead">Voice &amp; Tone — 文体の3原則</h4>
+    <h3 class="subhead">Voice &amp; Tone — 文体の3原則</h3>
     <div class="grid-3">
       <div class="card">
         <div class="ico" aria-hidden="true">
@@ -1069,7 +1145,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">Primary — Navy</h4>
+    <h3 class="subhead">Primary — Navy</h3>
     <div class="grid-4">
       <div class="swatch dark">
         <div class="swatch-color" style="background: var(--navy-900);"><span class="swatch-tag">CORE</span></div>
@@ -1105,7 +1181,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">Accent — Sky Blue</h4>
+    <h3 class="subhead">Accent — Sky Blue</h3>
     <div class="grid-4">
       <div class="swatch dark">
         <div class="swatch-color" style="background: var(--blue-600);"><span class="swatch-tag">CTA</span></div>
@@ -1149,14 +1225,14 @@
       </div>
     </div>
 
-    <h4 class="subhead">Neutral — Cool Gray</h4>
+    <h3 class="subhead">Neutral — Cool Gray</h3>
     <div class="scale">
       <div style="background: var(--ink-950);"><span class="v">950</span></div>
       <div style="background: var(--ink-900);"><span class="v">900</span></div>
       <div style="background: var(--ink-800);"><span class="v">800</span></div>
       <div style="background: var(--ink-700);"><span class="v">700</span></div>
       <div style="background: var(--ink-600);"><span class="v">600</span></div>
-      <div style="background: var(--ink-500);"><span class="v">500</span></div>
+      <div class="lt" style="background: var(--ink-500);"><span class="v">500</span></div>
       <div class="lt" style="background: var(--ink-400);"><span class="v">400</span></div>
       <div class="lt" style="background: var(--ink-300);"><span class="v">300</span></div>
       <div class="lt" style="background: var(--ink-200);"><span class="v">200</span></div>
@@ -1167,10 +1243,10 @@
       <span style="text-align:right;">#F1F3F7</span>
     </div>
 
-    <h4 class="subhead">Accent — Warm Orange（原則として使わない・例外的にだけ使う）</h4>
+    <h3 class="subhead">Accent — Warm Orange（原則として使わない・例外的にだけ使う）</h3>
     <div style="display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: var(--white); border: 1px solid var(--orange-200); border-left: 3px solid var(--orange-500); border-radius: var(--r-md); margin: 0 0 var(--s-4);">
-      <div style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-500); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; font-family: var(--ff-en);">!</div>
-      <div style="font-size: 13px; color: var(--ink-700); line-height: 1.7;">
+      <div style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-700); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; font-family: var(--ff-en);">!</div>
+      <div style="color: var(--ink-700);">
         <strong style="color: var(--orange-700);">オレンジは「ここだけ」のための色です。</strong>
         ブランドの主軸はあくまで Navy + Blue。オレンジは「1画面（1スクリーン）に1ヶ所」を原則とし、<strong>本当に誤読・見落としが許されない一点</strong>に限定して使います。迷ったら使わない、が正解です。
       </div>
@@ -1180,7 +1256,7 @@
         <div class="swatch-color" style="background: var(--orange-700);"></div>
         <div class="swatch-meta">
           <span class="swatch-name">Orange 700</span>
-          <span class="swatch-jp">期限超過・エラー註記</span>
+          <span class="swatch-jp">注意・締切の註記（Warning）</span>
           <span class="swatch-hex">#B8551E</span>
         </div>
       </div>
@@ -1213,7 +1289,7 @@
     <div class="grid-2" style="margin-top: var(--s-5);">
       <div style="padding: 18px 20px; background: var(--white); border: 1px solid var(--ink-200); border-radius: var(--r-md);">
         <div style="font-family: var(--ff-en); font-size: 11px; letter-spacing: .12em; color: var(--success); font-weight: 800; margin-bottom: 8px;">○ DO — 使ってよい場面</div>
-        <ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.85; color: var(--ink-800);">
+        <ul style="margin: 0; padding-left: 18px; color: var(--ink-800);">
           <li>誤ると不利益が生じる<strong>期限・締切註記</strong>（「5月1日未提出で認定取消」など）</li>
           <li>状態色の <strong>Warning</strong>（進捗・エラー以前の警告）</li>
           <li><strong>見落としてはいけない</strong>一説規定・重要註記のアイコン・引出し線</li>
@@ -1222,7 +1298,7 @@
       </div>
       <div style="padding: 18px 20px; background: var(--white); border: 1px solid var(--ink-200); border-radius: var(--r-md);">
         <div style="font-family: var(--ff-en); font-size: 11px; letter-spacing: .12em; color: var(--danger); font-weight: 800; margin-bottom: 8px;">× DON’T — 使わない</div>
-        <ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.85; color: var(--ink-800);">
+        <ul style="margin: 0; padding-left: 18px; color: var(--ink-800);">
           <li><strong>通常のCTA・ボタン</strong>（CTAは Blue 600 / Navy 700）</li>
           <li><strong>リンク色・見出し色・本文色</strong>には使わない</li>
           <li><strong>「NEW」「人気」「おすすめ」</strong>などの<u>装飾・誘導</u>バッジ（これらは Navy / Blue）</li>
@@ -1231,13 +1307,13 @@
         </ul>
       </div>
     </div>
-    <p style="margin: var(--s-4) 0 0; color: var(--ink-600); font-size: 12px; line-height: 1.7;">
+    <p style="margin: var(--s-4) 0 0; color: var(--ink-700);">
       <strong style="color: var(--orange-700);">チェックリスト：</strong>
       使う前に「これは Navy / Blue / Ink で表現できないか？」と自問してください。表現できるなら、そちらを選ぶのがこのシステムの規範です。オレンジは「使わないと伝わらない」と確信できたときだけ手にする色です。
     </p>
 
-    <h4 class="subhead">Semantic — 状態色（緑禁則）</h4>
-    <p style="margin: 0 0 var(--s-4); color: var(--ink-600); font-size: 13px;">ブランドポリシーとして<strong>緑色は使用しません</strong>。「完了・受付中」などのポジティブな状態は Navy で表現し、注意は Warning、エラーは Danger を使い分けます。</p>
+    <h3 class="subhead">Semantic — 状態色（緑禁則）</h3>
+    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">ブランドポリシーとして<strong>緑色は使用しません</strong>。「完了・受付中」などのポジティブな状態は Navy で表現し、注意は Warning、エラーは Danger を使い分けます。</p>
     <div class="grid-3">
       <div class="swatch dark">
         <div class="swatch-color" style="background: var(--success);"></div>
@@ -1265,7 +1341,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">Usage Ratio — 配色比率</h4>
+    <h3 class="subhead">Usage Ratio — 配色比率</h3>
     <div class="grid-2">
       <div class="card" style="padding: 0; overflow: hidden;">
         <div style="display: flex; height: 110px;">
@@ -1310,11 +1386,15 @@
     <div class="card" style="padding: 0; overflow: hidden;">
       <div style="padding: var(--s-5) var(--s-6);">
         <div class="type-row">
-          <div class="type-tag"><b>Hero Serif</b><span>Noto Serif JP / 600</span><br/><span class="px">44 / 1.4 / +.02em</span></div>
+          <div class="type-tag"><b>Hero Serif</b><span>Noto Serif JP / 600</span><br/><span class="px">44 / 1.4 / +.02em<br/>モバイル 32 / 1.45</span></div>
           <div class="type-sample ts-serif">担い手が減る時代に<br/>公益活動の歩みを止めない</div>
         </div>
         <div class="type-row">
-          <div class="type-tag"><b>Display / H1</b><span>Noto Sans JP / 900・700</span><br/><span class="px">64・44（協会サイト用）</span></div>
+          <div class="type-tag"><b>Display</b><span>Noto Sans JP / 900</span><br/><span class="px">64 / 1.05 / -.015em<br/>モバイル 36〜40（協会サイト用）</span></div>
+          <div class="type-sample ts-display">公益の心強いミカタ</div>
+        </div>
+        <div class="type-row">
+          <div class="type-tag"><b>H1</b><span>Noto Sans JP / 700</span><br/><span class="px">44 / 1.2 / -.005em<br/>モバイル 30〜32（協会サイト用）</span></div>
           <div class="type-sample ts-h1">運営でお悩みの方へ<br/>専門家がチームで支援します</div>
         </div>
         <div class="type-row">
@@ -1323,7 +1403,7 @@
         </div>
         <div class="type-row">
           <div class="type-tag"><b>Card / Timeline H3</b><span>Noto Sans JP / 700</span><br/><span class="px">18 / 1.45</span></div>
-          <div class="type-sample ts-h3" style="font-size:18px;">弁護士・公認会計士・税理士が連携</div>
+          <div class="type-sample ts-h3">弁護士・公認会計士・税理士が連携</div>
         </div>
         <div class="type-row">
           <div class="type-tag"><b>Lead</b><span>Noto Sans JP / 500</span><br/><span class="px">16 / 1.8</span></div>
@@ -1343,12 +1423,12 @@
         </div>
         <div class="type-row">
           <div class="type-tag"><b>Eyebrow</b><span>Inter / 600 — Tracking +.26em</span><br/><span class="px">12 — 色は Blue 600</span></div>
-          <div class="type-sample"><span class="eyebrow-en solo">Japan Foundation for Public Interest Support</span></div>
+          <div class="type-sample"><span class="eyebrow-en">Japan Foundation for Public Interest Support</span></div>
         </div>
       </div>
     </div>
 
-    <h4 class="subhead">3書体の役割とウェイト</h4>
+    <h3 class="subhead">3書体の役割とウェイト</h3>
     <div class="grid-2">
       <div class="card">
         <h4>書体は3つ・役割は固定</h4>
@@ -1360,7 +1440,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">和文・欧文の組み合わせルール</h4>
+    <h3 class="subhead">和文・欧文の組み合わせルール</h3>
     <div class="grid-4">
       <div class="card">
         <h4>① 英語見出しは Inter</h4>
@@ -1380,8 +1460,8 @@
       </div>
     </div>
 
-    <h4 class="subhead">見出しに句読点を入れない</h4>
-    <p style="margin: 0 0 var(--s-4); color: var(--ink-600); font-size: 13px;">読点「、」句点「。」は<strong>すべての見出しで使いません</strong>（Display から H4・カード見出し・バッジ・ナビ項目まで、Web も印刷物も同じ）。区切りは改行・中黒「・」・スラッシュ「／」で表します。リード文・本文・キャプションは通常どおり句読点を使います。</p>
+    <h3 class="subhead">見出しに句読点を入れない</h3>
+    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">読点「、」句点「。」は<strong>すべての見出しで使いません</strong>（Display から H4・カード見出し・バッジ・ナビ項目まで、Web も印刷物も同じ）。区切りは改行・中黒「・」・スラッシュ「／」で表します。リード文・本文・キャプションは通常どおり句読点を使います。</p>
     <div class="grid-2">
       <div class="card">
         <div style="font-family: var(--ff-en); font-size: 11px; letter-spacing: .12em; color: var(--navy-700); font-weight: 800; margin-bottom: 10px;">○ DO</div>
@@ -1395,7 +1475,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">Font Stack — Web は stack を手書きしない</h4>
+    <h3 class="subhead">Font Stack — Web は stack を手書きしない</h3>
     <div class="grid-2">
       <div class="card">
         <h4>Web（next/font）</h4>
@@ -1419,11 +1499,11 @@
       </div>
       <div>
         <h2>余白とグリッド</h2>
-        <p>ベースは <strong>4px</strong> グリッド。要素間 8 / 16 / 24 / 32px、セクション間 64 / 96px が基準。コンテンツ最大幅は 1240px、本文カラムは 720px を上限に読みやすさを確保します。</p>
+        <p>ベースは <strong>4px</strong> グリッド。要素間 8 / 16 / 24 / 32px、セクション間 64 / 96px が基準。コンテンツ最大幅は 1240px、本文カラムは 720px（財団サイトは記事 768px・一覧と表 880px。§16-3）を上限に読みやすさを確保します。</p>
       </div>
     </div>
 
-    <h4 class="subhead">Spacing Scale</h4>
+    <h3 class="subhead">Spacing Scale</h3>
     <div class="card" style="padding: var(--s-3) var(--s-5);">
       <div class="space-row"><span class="name">s-1</span><span class="px">4px</span><div class="space-bar" style="width: 4px;"></div></div>
       <div class="space-row"><span class="name">s-2</span><span class="px">8px</span><div class="space-bar" style="width: 8px;"></div></div>
@@ -1436,7 +1516,7 @@
       <div class="space-row"><span class="name">s-9</span><span class="px">96px</span><div class="space-bar" style="width: 96px;"></div></div>
     </div>
 
-    <h4 class="subhead">Grid — 12 Column / 1240 max</h4>
+    <h3 class="subhead">Grid — 12 Column / 1240 max</h3>
     <div class="card" style="padding: 16px; background: var(--ink-50);">
       <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; height: 80px;">
         <div style="background: var(--blue-200); border-radius: 4px;"></div>
@@ -1473,19 +1553,19 @@
       </div>
     </div>
 
-    <h4 class="subhead">Border Radius</h4>
+    <h3 class="subhead">Border Radius</h3>
     <div class="grid-4">
       <div class="radius-card"><div class="demo" style="border-radius: var(--r-sm);"></div><span class="lbl"><b>r-sm</b>6px / Input・Tag</span></div>
-      <div class="radius-card"><div class="demo" style="border-radius: var(--r-md);"></div><span class="lbl"><b>r-md</b>10px / Card・Image</span></div>
-      <div class="radius-card"><div class="demo" style="border-radius: var(--r-lg);"></div><span class="lbl"><b>r-lg</b>16px / Hero・Modal</span></div>
+      <div class="radius-card"><div class="demo" style="border-radius: var(--r-md);"></div><span class="lbl"><b>r-md</b>10px / 画像・アイコン枠</span></div>
+      <div class="radius-card"><div class="demo" style="border-radius: var(--r-lg);"></div><span class="lbl"><b>r-lg</b>16px / Card・Hero・Modal</span></div>
       <div class="radius-card"><div class="demo" style="border-radius: var(--r-pill); width: 110px; height: 50px;"></div><span class="lbl"><b>r-pill</b>999px / Badge・Btn</span></div>
     </div>
 
-    <h4 class="subhead">Shadow</h4>
+    <h3 class="subhead">Shadow</h3>
     <div class="grid-4">
       <div class="shadow-card"><div class="demo" style="box-shadow: var(--sh-1);"></div><span class="lbl"><b>sh-1</b>静かな浮き / Input focus</span></div>
-      <div class="shadow-card"><div class="demo" style="box-shadow: var(--sh-2);"></div><span class="lbl"><b>sh-2</b>Card hover</span></div>
-      <div class="shadow-card"><div class="demo" style="box-shadow: var(--sh-3);"></div><span class="lbl"><b>sh-3</b>Hero・Modal</span></div>
+      <div class="shadow-card"><div class="demo" style="box-shadow: var(--sh-2);"></div><span class="lbl"><b>sh-2</b>小さな浮き</span></div>
+      <div class="shadow-card"><div class="demo" style="box-shadow: var(--sh-3);"></div><span class="lbl"><b>sh-3</b>Card hover・Hero・Modal</span></div>
       <div class="shadow-card"><div class="demo" style="box-shadow: var(--sh-4);"></div><span class="lbl"><b>sh-4</b>Floating CTA</span></div>
     </div>
   </div>
@@ -1573,7 +1653,7 @@
     </div>
 
     <!-- Buttons -->
-    <h4 class="subhead">Buttons — 主要CTA</h4>
+    <h3 class="subhead">Buttons — 主要CTA</h3>
     <div class="card row-gap-4">
       <div class="btn-row">
         <a class="btn btn-primary" href="#">サービス紹介サイトへ <span aria-hidden="true">→</span></a>
@@ -1582,6 +1662,7 @@
         <a class="btn btn-ghost" href="#">詳細を見る</a>
         <a class="btn btn-link" href="#">月刊「公益」を読む</a>
       </div>
+      <p>下の3サイズは協会サイト用。財団サイトは標準（15px）だけを使い、サイズ違いは作らない（§16-4）。</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="#">大サイズ・主要動線</a>
         <a class="btn btn-primary" href="#">標準サイズ</a>
@@ -1594,7 +1675,7 @@
     </div>
 
     <!-- Eyebrow / Badge -->
-    <h4 class="subhead">Eyebrow &amp; Badge — 見出しバッジ</h4>
+    <h3 class="subhead">Eyebrow &amp; Badge — 見出しバッジ</h3>
     <div class="card row-gap-4">
       <div class="btn-row">
         <span class="badge-pill"><span class="dot"></span>公益・一般法人の運営でお悩みの方へ</span>
@@ -1608,7 +1689,7 @@
     </div>
 
     <!-- Cards -->
-    <h4 class="subhead">Cards — サービス紹介</h4>
+    <h3 class="subhead">Cards — サービス紹介</h3>
     <div class="grid-3">
       <div class="card">
         <div class="ico" aria-hidden="true">
@@ -1634,7 +1715,7 @@
     </div>
 
     <!-- Stat -->
-    <h4 class="subhead">Stat Cards — 数値・実績</h4>
+    <h3 class="subhead">Stat Cards — 数値・実績</h3>
     <div class="grid-3">
       <div class="stat">
         <div class="num">¥6,000<span style="font-size: 18px; opacity: .8;">/月〜</span></div>
@@ -1651,7 +1732,7 @@
     </div>
 
     <!-- Forms -->
-    <h4 class="subhead">Forms — フォーム</h4>
+    <h3 class="subhead">Forms — フォーム</h3>
     <div class="card">
       <div class="grid-2" style="gap: var(--s-5);">
         <div class="field">
@@ -1680,11 +1761,12 @@
           <textarea id="f5" class="textarea" placeholder="お困りの背景や、これまでの経緯をご記入ください。"></textarea>
         </div>
         <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-          <label class="check"><input type="checkbox" checked /><span class="box"></span>個人情報の取り扱いに同意する</label>
-          <a href="#" class="btn btn-primary">無料で相談する <span aria-hidden="true">→</span></a>
+          <label class="check"><input type="checkbox" />個人情報の取り扱いに同意する</label>
+          <button type="button" class="btn btn-primary">無料で相談する <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
+    <p class="muted" style="margin-top: 10px;">同意欄は<strong>未選択</strong>から始める。選んだときの見え方: <label class="check" style="margin-left: 8px;"><input type="checkbox" checked />選択済みの見本</label><br/>枠は Ink 500（白地 3.76:1）、入力例は Ink 600（6.03:1）、選択欄には矢印を付ける（§18-5）。</p>
   </div>
 </section>
 
@@ -1708,7 +1790,7 @@
         <div class="hero-text">
           <span class="hero-badge">公益・一般法人の運営でお悩みの方へ</span>
           <div class="hero-en" style="font-family: var(--ff-jp); letter-spacing: .18em; font-weight: 700;">シェアコモン200</div>
-          <h2 class="hero-title">運営の心強いミカタ <span class="num">200</span></h2>
+          <h3 class="hero-title">運営の心強いミカタ <span class="num">200</span></h3>
           <p class="hero-sub">弁護士、公認会計士、税理士、司法書士、社労士などの<br/>専門家の支援を <span class="price">月々6,000円から</span> 受けられる。</p>
           <div class="btn-row" style="margin-top: 8px;">
             <a class="btn btn-primary" href="#">サービス紹介サイトへ <span aria-hidden="true">→</span></a>
@@ -1752,13 +1834,13 @@
       </div>
     </div>
 
-    <h4 class="subhead">Hero — Editorial Variant（記事・お知らせ用）</h4>
+    <h3 class="subhead">Hero — Editorial Variant（記事・お知らせ用）</h3>
     <div class="hero-example">
       <span class="hero-stage-tag" style="background: var(--navy-800); color: #fff;">SECONDARY HERO · Editorial</span>
-      <div class="hero-grid" style="min-height: 320px; grid-template-columns: 1fr 1fr;">
-        <div class="hero-text" style="padding: 48px;">
+      <div class="hero-grid is-even">
+        <div class="hero-text">
           <span class="badge-pill outline" style="border-color: var(--navy-700); color: var(--navy-700);">月刊「公益」5月号</span>
-          <h2 class="hero-title" style="font-size: 40px; margin-top: 24px;">公益認定 これからの3年</h2>
+          <h4 class="hero-title is-sm">公益認定 これからの3年</h4>
           <p class="hero-sub">行政庁の運用実態をふまえ、申請・変更認定・移行のチェックポイントを編集部が総ざらい。</p>
           <a class="btn btn-navy" href="#">特集を読む</a>
         </div>
@@ -1780,7 +1862,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">構成原則</h4>
+    <h3 class="subhead">構成原則</h3>
     <div class="grid-3">
       <div class="card">
         <strong style="color: var(--navy-900); font-size: 14px;">①  バッジ → エイブロー → 見出し</strong>
@@ -1812,20 +1894,20 @@
       </div>
     </div>
 
-    <h4 class="subhead">Clear Space — 周囲の余白</h4>
+    <h3 class="subhead">Clear Space — 周囲の余白</h3>
     <div class="grid-2" style="align-items: stretch;">
       <div class="clearspace">
         <span class="x t">x</span>
         <span class="x b">x</span>
         <span class="x l">x</span>
         <span class="x r">x</span>
-        <img src="assets/logo.png" alt="" />
+        <img class="logo-img" src="assets/logo.png" width="1600" height="312" alt="" />
       </div>
       <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
         <h4 style="margin: 0 0 8px;">最小余白 = キューブシンボルの高さ <code class="tok">x</code></h4>
         <p style="margin: 0 0 16px;">ロゴ周囲には、シンボル（キューブ部分）の高さと等しい余白 <code class="tok">x</code> を必ず確保。他要素・写真・テキストはこの領域に侵入させないでください。</p>
         <h4 style="margin: 0 0 8px;">最小サイズ</h4>
-        <ul style="margin: 0; padding-left: 18px; color: var(--ink-700); font-size: 14px;">
+        <ul style="margin: 0; padding-left: 18px; color: var(--ink-700);">
           <li>Web: 高さ <strong>32px 以上</strong>（キューブ部分の視認性を担保）</li>
           <li>印刷: 高さ <strong>10mm 以上</strong></li>
           <li>名刺・ファビコン用に、シンボルのみの単色版も使用可</li>
@@ -1833,35 +1915,29 @@
       </div>
     </div>
 
-    <h4 class="subhead">Background Rule — 必ず白背景の上に配置</h4>
+    <h3 class="subhead">Background Rule — 必ず白背景の上に配置</h3>
     <div style="display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: var(--white); border: 1px solid var(--orange-200); border-left: 3px solid var(--orange-500); border-radius: var(--r-md); margin: 0 0 var(--s-4);">
-      <div style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-500); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; font-family: var(--ff-en);">!</div>
-      <div style="font-size: 13px; color: var(--ink-700); line-height: 1.7;">
+      <div style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-700); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; font-family: var(--ff-en);">!</div>
+      <div style="color: var(--ink-700);">
         ロゴは<strong>必ず白（#FFFFFF）の地の上</strong>に配置します。<strong>白抜き（ノックアウト／反転）・くり抜きは不可</strong>です。色面・写真・グラデーションの上に直接置きたい場合は、ロゴを白い長方形プレート（角丸 4px、十分なクリアスペース）に載せ、そのプレートを背景に重ねてください。
       </div>
     </div>
     <div class="grid-3">
-      <div class="logo-frame" style="padding: 36px;">
-        <img src="assets/logo.png" alt="" style="height: 56px;" />
-      </div>
-      <div style="background: var(--navy-800); border-radius: var(--r-md); padding: 36px; display: grid; place-items: center; min-height: 160px;">
-        <div style="background: #fff; padding: 18px 24px; border-radius: 6px; box-shadow: var(--sh-2);">
-          <img src="assets/logo.png" alt="" style="height: 48px; display: block;" />
-        </div>
-      </div>
-      <div style="background: linear-gradient(135deg, var(--blue-400), var(--navy-700)); border-radius: var(--r-md); padding: 36px; display: grid; place-items: center; min-height: 160px;">
-        <div style="background: #fff; padding: 18px 24px; border-radius: 6px; box-shadow: var(--sh-2);">
-          <img src="assets/logo.png" alt="" style="height: 48px; display: block;" />
-        </div>
-      </div>
-    </div>
-    <div class="grid-3" style="margin-top: 8px;">
-      <span class="muted" style="text-align: center;">A. 標準（白背景にそのまま配置）</span>
-      <span class="muted" style="text-align: center;">B. ダーク面 → 白プレートに載せる</span>
-      <span class="muted" style="text-align: center;">C. 写真・色面 → 白プレートに載せる</span>
+      <figure class="logo-fig">
+        <div class="logo-stage is-white"><img class="logo-img" src="assets/logo.png" width="1600" height="312" alt="" /></div>
+        <figcaption class="muted">A. 標準（白背景にそのまま配置）</figcaption>
+      </figure>
+      <figure class="logo-fig">
+        <div class="logo-stage" style="background: var(--navy-800);"><div class="logo-plate"><img class="logo-img" src="assets/logo.png" width="1600" height="312" alt="" /></div></div>
+        <figcaption class="muted">B. ダーク面 → 白プレートに載せる</figcaption>
+      </figure>
+      <figure class="logo-fig">
+        <div class="logo-stage" style="background: linear-gradient(135deg, var(--blue-400), var(--navy-700));"><div class="logo-plate"><img class="logo-img" src="assets/logo.png" width="1600" height="312" alt="" /></div></div>
+        <figcaption class="muted">C. 写真・色面 → 白プレートに載せる</figcaption>
+      </figure>
     </div>
 
-    <h4 class="subhead">Do &amp; Don't — 使用ガイド</h4>
+    <h3 class="subhead">Do &amp; Don't — 使用ガイド</h3>
     <div class="do-grid">
       <div class="do-card do">
         <div class="preview"><img src="assets/logo.png" alt="" /></div>
@@ -1878,7 +1954,7 @@
         <div class="label"><span class="mark">✓</span>十分なクリアスペースを確保</div>
       </div>
       <div class="do-card dont">
-        <div class="preview" style="background: var(--navy-800);"><img src="assets/logo.png" alt="" style="filter: brightness(0) invert(1);" /></div>
+        <div class="preview" style="background: var(--navy-800);"><img src="assets/260515_%E5%85%A8%E5%9B%BD%E5%85%AC%E7%9B%8A%E6%96%B0%E3%83%AD%E3%82%B4_%E4%BC%9A%E7%A4%BE%E3%83%AD%E3%82%B4%E3%81%AE%E3%81%BF.svg" alt="" style="filter: brightness(0) invert(1);" /></div>
         <div class="label"><span class="mark">✕</span>白抜き（ノックアウト／反転）にしない</div>
       </div>
       <div class="do-card dont">
@@ -1894,7 +1970,7 @@
         <div class="label"><span class="mark">✕</span>ブランド外の色相に変更しない</div>
       </div>
       <div class="do-card dont">
-        <div class="preview" style="background: linear-gradient(120deg, #F2C94C, #EB5757);"><img src="assets/logo.png" alt="" /></div>
+        <div class="preview" style="background: linear-gradient(120deg, #F2C94C, #EB5757);"><img src="assets/260515_%E5%85%A8%E5%9B%BD%E5%85%AC%E7%9B%8A%E6%96%B0%E3%83%AD%E3%82%B4_%E4%BC%9A%E7%A4%BE%E3%83%AD%E3%82%B4%E3%81%AE%E3%81%BF.svg" alt="" /></div>
         <div class="label"><span class="mark">✕</span>色面・写真の上に直接重ねない</div>
       </div>
       <div class="do-card dont">
@@ -1925,6 +2001,7 @@
     </div>
 
     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--sh-2);">
+      <div class="scroll-x" tabindex="0" role="region" aria-label="グローバルナビゲーションの見本（PC 表示）"><div style="min-width: 1080px;">
       <!-- Utility row -->
       <div style="display: flex; align-items: center; gap: var(--s-5); padding: 10px 24px; background: var(--ink-50); border-bottom: 1px solid var(--ink-200); font-size: 12px; color: var(--ink-600);">
         <span style="display:inline-flex; align-items:center; gap:6px;">
@@ -1932,54 +2009,56 @@
           受付時間 平日9:00–17:00（土日祝休み）
         </span>
         <span style="margin-left:auto; display:flex; gap: 16px; align-items: center;">
-          <a href="#" style="color: var(--ink-600); text-decoration: none;">サイトマップ</a>
-          <a href="#" style="color: var(--ink-600); text-decoration: none;">プライバシーポリシー</a>
-          <a href="#" class="btn btn-sm" style="background: var(--navy-700); color: #fff; padding: 7px 14px;">利用法人様はこちらへ →</a>
+          <a href="#" style="color: var(--ink-600); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px;">サイトマップ</a>
+          <a href="#" style="color: var(--ink-600); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px;">プライバシーポリシー</a>
+          <a href="#" class="btn btn-sm" style="background: var(--navy-700); color: #fff;">利用法人様はこちらへ →</a>
         </span>
       </div>
       <!-- Main row -->
       <div style="display: flex; align-items: center; padding: 18px 24px; gap: var(--s-6);">
-        <img src="assets/logo.png" alt="" style="height: 36px; width: auto;" />
+        <img src="assets/logo.png" width="1600" height="312" alt="" style="width: 185px; height: auto; flex: none;" />
         <nav style="margin-left: auto; display: flex; gap: 28px;">
-          <a href="#" style="color: var(--navy-800); text-decoration: none; font-weight: 700; font-size: 14px;">サービス</a>
-          <a href="#" style="color: var(--ink-700); text-decoration: none; font-size: 14px;">私たちの想い</a>
-          <a href="#" style="color: var(--ink-700); text-decoration: none; font-size: 14px;">会社概要</a>
-          <a href="#" style="color: var(--ink-700); text-decoration: none; font-size: 14px;">渋谷賞</a>
-          <a href="#" style="color: var(--ink-700); text-decoration: none; font-size: 14px;">出版物</a>
-          <a href="#" style="color: var(--ink-700); text-decoration: none; font-size: 14px;">検定試験</a>
-          <a href="#" style="color: var(--ink-700); text-decoration: none; font-size: 14px;">採用情報</a>
+          <a href="#" style="color: var(--navy-800); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 14px;">サービス</a>
+          <a href="#" style="color: var(--ink-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;">私たちの想い</a>
+          <a href="#" style="color: var(--ink-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;">会社概要</a>
+          <a href="#" style="color: var(--ink-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;">渋谷賞</a>
+          <a href="#" style="color: var(--ink-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;">出版物</a>
+          <a href="#" style="color: var(--ink-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;">検定試験</a>
+          <a href="#" style="color: var(--ink-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px;">採用情報</a>
         </nav>
         <a href="#" class="btn btn-primary btn-sm" style="margin-left: 8px;">お問合せ</a>
       </div>
       <!-- Megamenu -->
       <div style="border-top: 1px solid var(--ink-200); background: var(--white); padding: 24px; display: grid; grid-template-columns: 200px 1fr; gap: 32px;">
         <div>
-          <div class="eyebrow-en solo" style="margin-bottom: 8px; font-size: 11px;">SERVICE</div>
-          <h4 style="margin: 0 0 6px; color: var(--navy-900);">事業サービス</h4>
-          <p class="muted" style="margin: 0; font-size: 12px;">公益・一般法人の運営課題を解決する4つの柱。</p>
+          <div class="eyebrow-en" style="margin-bottom: 8px;">SERVICE</div>
+          <strong style="display: block; margin: 0 0 6px; color: var(--navy-900);">事業サービス</strong>
+          <p class="muted" style="margin: 0;">公益・一般法人の運営課題を解決する4つの柱。</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
           <a href="#" style="text-decoration: none; padding: 14px; border-radius: var(--r-md); background: var(--ink-50); display: block;">
             <strong style="display: block; color: var(--navy-900); font-size: 14px;">シェアコモン200</strong>
-            <span class="muted" style="font-size: 11px;">専門家200名のシェア型支援</span>
+            <span class="muted" style="">専門家200名のシェア型支援</span>
           </a>
           <a href="#" style="text-decoration: none; padding: 14px; border-radius: var(--r-md); background: var(--ink-50); display: block;">
             <strong style="display: block; color: var(--navy-900); font-size: 14px;">公益法人会計検定試験</strong>
-            <span class="muted" style="font-size: 11px;">経理担当者の体系的学習</span>
+            <span class="muted" style="">経理担当者の体系的学習</span>
           </a>
           <a href="#" style="text-decoration: none; padding: 14px; border-radius: var(--r-md); background: var(--ink-50); display: block;">
             <strong style="display: block; color: var(--navy-900); font-size: 14px;">各種代行サービス</strong>
-            <span class="muted" style="font-size: 11px;">事務局代行・申請支援</span>
+            <span class="muted" style="">事務局代行・申請支援</span>
           </a>
           <a href="#" style="text-decoration: none; padding: 14px; border-radius: var(--r-md); background: var(--ink-50); display: block;">
             <strong style="display: block; color: var(--navy-900); font-size: 14px;">出版事業</strong>
-            <span class="muted" style="font-size: 11px;">月刊公益・専門書籍</span>
+            <span class="muted" style="">月刊公益・専門書籍</span>
           </a>
         </div>
       </div>
+      </div></div>
     </div>
+    <p class="muted" style="margin-top: 10px;">PC 用の見本（狭い画面では横にスクロールする）。協会サイト向けで、財団サイトは §16-5 の版を使う。</p>
 
-    <h4 class="subhead">構造原則</h4>
+    <h3 class="subhead">構造原則</h3>
     <div class="grid-3">
       <div class="card">
         <strong style="color: var(--navy-900);">① ユーティリティ列を上段に</strong>
@@ -2014,76 +2093,64 @@
     <div class="grid-2">
       <!-- News list -->
       <div class="card" style="padding: 0;">
-        <div style="padding: 20px 24px; border-bottom: 1px solid var(--ink-200); display: flex; align-items: baseline; gap: 12px;">
+        <div style="padding: 20px 24px; border-bottom: 1px solid var(--ink-200); display: flex; align-items: center; gap: 12px;">
           <h3 style="margin: 0; font-size: 18px; color: var(--navy-900);">お知らせ</h3>
-          <span class="eyebrow-en solo" style="font-size: 10px;">NEWS</span>
-          <a href="#" style="margin-left: auto; font-size: 12px; color: var(--navy-600); text-decoration: none;">一覧へ →</a>
+          <span class="eyebrow-en">NEWS</span>
+          <a href="#" class="btn btn-link" style="margin-left: auto;">一覧へ →</a>
         </div>
-        <ul style="list-style: none; margin: 0; padding: 0;">
-          <li style="display: grid; grid-template-columns: 96px 88px 1fr; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--ink-100); align-items: baseline;">
-            <span style="font-family: var(--ff-en); font-size: 13px; color: var(--ink-600); font-feature-settings: 'tnum';">2026.04.08</span>
-            <span style="font-size: 11px; padding: 4px 10px; background: var(--navy-700); color: #fff; border-radius: var(--r-pill); text-align: center; font-weight: 700;">お知らせ</span>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; line-height: 1.6;">基準策定メンバーが自ら執筆『令和6年公益法人会計完全ガイド』を刊行します</a>
+        <ul class="sp-news is-card">
+          <li><span class="sp-date">2026.04.08</span><span class="sp-pill">お知らせ</span><a href="#">基準策定メンバーが自ら執筆『令和6年公益法人会計完全ガイド』を刊行します</a>
           </li>
-          <li style="display: grid; grid-template-columns: 96px 88px 1fr; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--ink-100); align-items: baseline;">
-            <span style="font-family: var(--ff-en); font-size: 13px; color: var(--ink-600); font-feature-settings: 'tnum';">2026.03.23</span>
-            <span style="font-size: 11px; padding: 4px 10px; background: var(--navy-700); color: #fff; border-radius: var(--r-pill); text-align: center; font-weight: 700;">お知らせ</span>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; line-height: 1.6;">『新訂版 公益法人一般法人の機関と運営』【上巻】【下巻】を刊行</a>
+          <li><span class="sp-date">2026.03.23</span><span class="sp-pill">お知らせ</span><a href="#">『新訂版 公益法人一般法人の機関と運営』【上巻】【下巻】を刊行</a>
           </li>
-          <li style="display: grid; grid-template-columns: 96px 88px 1fr; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--ink-100); align-items: baseline;">
-            <span style="font-family: var(--ff-en); font-size: 13px; color: var(--ink-600); font-feature-settings: 'tnum';">2026.03.13</span>
-            <span style="font-size: 11px; padding: 4px 10px; background: var(--navy-700); color: #fff; border-radius: var(--r-pill); text-align: center; font-weight: 700;">お知らせ</span>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; line-height: 1.6;">新刊『公益法人会計の教科書【初級】【中級】』を刊行します</a>
+          <li><span class="sp-date">2026.03.13</span><span class="sp-pill">お知らせ</span><a href="#">新刊『公益法人会計の教科書【初級】【中級】』を刊行します</a>
           </li>
-          <li style="display: grid; grid-template-columns: 96px 88px 1fr; gap: 14px; padding: 16px 24px; align-items: baseline;">
-            <span style="font-family: var(--ff-en); font-size: 13px; color: var(--ink-600); font-feature-settings: 'tnum';">2026.03.06</span>
-            <span style="font-size: 11px; padding: 4px 10px; background: var(--blue-600); color: #fff; border-radius: var(--r-pill); text-align: center; font-weight: 700;">メディア</span>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; line-height: 1.6;">日本経済新聞に当協会の調査データが引用されました</a>
+          <li><span class="sp-date">2026.03.06</span><span class="sp-pill" style="background: var(--blue-600);">メディア</span><a href="#">日本経済新聞に当協会の調査データが引用されました</a>
           </li>
         </ul>
       </div>
 
       <!-- Seminar list -->
       <div class="card" style="padding: 0;">
-        <div style="padding: 20px 24px; border-bottom: 1px solid var(--ink-200); display: flex; align-items: baseline; gap: 12px;">
+        <div style="padding: 20px 24px; border-bottom: 1px solid var(--ink-200); display: flex; align-items: center; gap: 12px;">
           <h3 style="margin: 0; font-size: 18px; color: var(--navy-900);">セミナー情報</h3>
-          <span class="eyebrow-en solo" style="font-size: 10px;">SEMINAR</span>
-          <a href="#" style="margin-left: auto; font-size: 12px; color: var(--navy-600); text-decoration: none;">一覧へ →</a>
+          <span class="eyebrow-en">SEMINAR</span>
+          <a href="#" class="btn btn-link" style="margin-left: auto;">一覧へ →</a>
         </div>
-        <ul style="list-style: none; margin: 0; padding: 0;">
-          <li style="padding: 16px 24px; border-bottom: 1px solid var(--ink-100);">
+        <ul class="sp-news is-card is-stack">
+          <li>
             <div style="display: flex; gap: 8px; margin-bottom: 6px;">
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">会計</span>
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">大阪開催</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">会計</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">大阪開催</span>
             </div>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; font-weight: 500;">基礎からわかる簿記 — 新任経理担当者向け</a>
+            <a href="#">基礎からわかる簿記 — 新任経理担当者向け</a>
           </li>
-          <li style="padding: 16px 24px; border-bottom: 1px solid var(--ink-100);">
+          <li>
             <div style="display: flex; gap: 8px; margin-bottom: 6px;">
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">法人運営</span>
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">法人運営</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
             </div>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; font-weight: 500;">事例で学ぶ「公益充実資金」のつくり方・使い方</a>
+            <a href="#">事例で学ぶ「公益充実資金」のつくり方・使い方</a>
           </li>
-          <li style="padding: 16px 24px; border-bottom: 1px solid var(--ink-100);">
+          <li>
             <div style="display: flex; gap: 8px; margin-bottom: 6px;">
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">法人運営</span>
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">法人運営</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
             </div>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; font-weight: 500;">理事会・総会・評議員会 運営規程の実務</a>
+            <a href="#">理事会・総会・評議員会 運営規程の実務</a>
           </li>
-          <li style="padding: 16px 24px;">
+          <li>
             <div style="display: flex; gap: 8px; margin-bottom: 6px;">
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">法人運営</span>
-              <span style="font-size: 11px; padding: 3px 9px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">法人運営</span>
+              <span style="font-size: 12px; padding: 2px 12px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
             </div>
-            <a href="#" style="color: var(--ink-900); text-decoration: none; font-size: 14px; font-weight: 500;">公益充実資金の制度理解と実務対応</a>
+            <a href="#">公益充実資金の制度理解と実務対応</a>
           </li>
         </ul>
       </div>
     </div>
 
-    <h4 class="subhead">Category Tags — カテゴリラベル</h4>
+    <h3 class="subhead">Category Tags — カテゴリラベル</h3>
     <div class="card">
       <div class="btn-row">
         <span style="font-size: 12px; padding: 4px 12px; background: var(--navy-700); color: #fff; border-radius: var(--r-pill); font-weight: 700;">お知らせ</span>
@@ -2093,7 +2160,7 @@
         <span style="font-size: 12px; padding: 4px 12px; background: var(--blue-100); color: var(--navy-700); border-radius: var(--r-pill); font-weight: 700;">税務</span>
         <span style="font-size: 12px; padding: 4px 12px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">ZOOM配信</span>
         <span style="font-size: 12px; padding: 4px 12px; background: var(--ink-100); color: var(--ink-700); border-radius: var(--r-pill); font-weight: 600;">会場開催</span>
-        <span style="font-size: 12px; padding: 4px 12px; background: var(--navy-700); color: #fff; border-radius: var(--r-pill); font-weight: 700;">受付中</span>
+        <span class="badge-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>受付中</span>
         <span style="font-size: 12px; padding: 4px 12px; background: var(--warning); color: #fff; border-radius: var(--r-pill); font-weight: 700;">締切間近</span>
       </div>
     </div>
@@ -2117,36 +2184,36 @@
     <div class="grid-4">
       <a href="#" class="card" style="text-decoration: none; padding: 0; overflow: hidden;">
         <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); display: grid; place-items: center; position: relative;">
-          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--blue-300); font-weight: 600;">CORE SERVICE</span>
+          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--blue-200); font-weight: 600;">CORE SERVICE</span>
           <div style="text-align: center; color: #fff;">
-            <div style="font-size: 38px; font-weight: 900; line-height: 1;">シェアコモン<span style="font-family: var(--ff-en); color: var(--blue-300);">200</span></div>
-            <div style="font-family: var(--ff-jp); font-size: 12px; letter-spacing: .12em; color: var(--blue-300); font-weight: 600; margin-top: 8px;">運営の心強いミカタ</div>
+            <div style="font-size: 32px; font-weight: 900; line-height: 1;">シェアコモン<span style="font-family: var(--ff-en); color: var(--blue-200);">200</span></div>
+            <div style="font-family: var(--ff-jp); font-size: 12px; letter-spacing: .12em; color: var(--blue-200); font-weight: 600; margin-top: 8px;">運営の心強いミカタ</div>
           </div>
         </div>
         <div style="padding: 16px 18px;">
           <strong style="color: var(--navy-900); font-size: 14px;">専門家200名のシェア型支援</strong>
-          <p class="muted" style="margin: 4px 0 0; font-size: 12px;">月々6,000円〜。5士業が連携。</p>
+          <p class="muted" style="margin: 4px 0 0;">月々6,000円〜。5士業が連携。</p>
         </div>
       </a>
 
       <a href="#" class="card" style="text-decoration: none; padding: 0; overflow: hidden;">
         <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, var(--blue-100), var(--white)); display: grid; place-items: center; position: relative; border-bottom: 1px solid var(--ink-200);">
-          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--navy-600); font-weight: 600;">PUBLICATION</span>
+          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--navy-600); font-weight: 600;">PUBLICATION</span>
           <div style="text-align: center;">
-            <div style="font-family: var(--ff-en); font-size: 11px; letter-spacing: .25em; color: var(--navy-600); font-weight: 600;">MONTHLY</div>
+            <div style="font-family: var(--ff-en); font-size: 12px; letter-spacing: .25em; color: var(--navy-600); font-weight: 600;">MONTHLY</div>
             <div style="font-size: 30px; font-weight: 900; color: var(--navy-900); line-height: 1; margin-top: 6px;">月刊「公益」</div>
-            <div style="margin-top: 8px; font-size: 11px; color: var(--ink-600);">オンライン版 / 紙版</div>
+            <div style="margin-top: 8px; font-size: 12px; color: var(--ink-600);">オンライン版 / 紙版</div>
           </div>
         </div>
         <div style="padding: 16px 18px;">
           <strong style="color: var(--navy-900); font-size: 14px;">専門誌 月刊「公益」</strong>
-          <p class="muted" style="margin: 4px 0 0; font-size: 12px;">専門家による解説記事を毎月配信。</p>
+          <p class="muted" style="margin: 4px 0 0;">専門家による解説記事を毎月配信。</p>
         </div>
       </a>
 
       <a href="#" class="card" style="text-decoration: none; padding: 0; overflow: hidden;">
         <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, var(--ink-100), var(--white)); display: grid; place-items: center; position: relative; border-bottom: 1px solid var(--ink-200);">
-          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--navy-700); font-weight: 600;">CERTIFICATION</span>
+          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--navy-700); font-weight: 600;">CERTIFICATION</span>
           <div style="text-align: center;">
             <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--navy-700)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/><path d="m9 12 2 2 4-4"/></svg>
             <div style="font-size: 18px; font-weight: 800; color: var(--navy-900); line-height: 1.3;">公益法人会計<br/>検定試験</div>
@@ -2154,56 +2221,56 @@
         </div>
         <div style="padding: 16px 18px;">
           <strong style="color: var(--navy-900); font-size: 14px;">体系的に学ぶ会計知識</strong>
-          <p class="muted" style="margin: 4px 0 0; font-size: 12px;">経理担当者の知識証明として。</p>
+          <p class="muted" style="margin: 4px 0 0;">経理担当者の知識証明として。</p>
         </div>
       </a>
 
       <a href="#" class="card" style="text-decoration: none; padding: 0; overflow: hidden;">
         <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); display: grid; place-items: center; position: relative;">
-          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--blue-300); font-weight: 600;">PORTAL</span>
+          <span style="position:absolute; top:12px; left:12px; font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--blue-200); font-weight: 600;">PORTAL</span>
           <div style="text-align: center; color: #fff;">
-            <div style="font-family: var(--ff-en); font-size: 11px; letter-spacing: .25em; color: var(--blue-300); font-weight: 600;">PORTAL</div>
-            <div style="font-size: 26px; font-weight: 900; line-height: 1.1; margin-top: 6px;">全国公益<br/>ポータル<span style="font-family: var(--ff-en); color: var(--blue-300);">Z</span></div>
+            <div style="font-family: var(--ff-en); font-size: 12px; letter-spacing: .25em; color: var(--blue-200); font-weight: 600;">PORTAL</div>
+            <div style="font-size: 26px; font-weight: 900; line-height: 1.1; margin-top: 6px;">全国公益<br/>ポータル<span style="font-family: var(--ff-en); color: var(--blue-200);">Z</span></div>
           </div>
         </div>
         <div style="padding: 16px 18px;">
           <strong style="color: var(--navy-900); font-size: 14px;">利用法人様専用サイト</strong>
-          <p class="muted" style="margin: 4px 0 0; font-size: 12px;">予約・購入・相談申込はこちら。</p>
+          <p class="muted" style="margin: 4px 0 0;">予約・購入・相談申込はこちら。</p>
         </div>
       </a>
     </div>
 
-    <h4 class="subhead">Banner — 帯バナー（フッター上部用）</h4>
+    <h3 class="subhead">Banner — 帯バナー（フッター上部用）</h3>
     <div class="grid-3">
       <a href="#" style="text-decoration: none; display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); color: #fff; padding: 18px 22px; border-radius: var(--r-md);">
         <div style="width: 44px; height: 44px; border-radius: var(--r-sm); background: rgba(255,255,255,.1); display: grid; place-items: center;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
         </div>
         <div>
-          <div style="font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--blue-300); font-weight: 600;">SEMINAR</div>
+          <div style="font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--blue-200); font-weight: 600;">SEMINAR</div>
           <strong style="font-size: 15px;">セミナー情報サイト</strong>
         </div>
-        <span style="margin-left: auto;">→</span>
+        <span style="margin-left: auto;" aria-hidden="true">→</span>
       </a>
       <a href="#" style="text-decoration: none; display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--ink-200); color: var(--navy-900); padding: 18px 22px; border-radius: var(--r-md);">
         <div style="width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--blue-100); color: var(--blue-500); display: grid; place-items: center;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
         </div>
         <div>
-          <div style="font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--blue-600); font-weight: 600;">DICTIONARY</div>
+          <div style="font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--blue-600); font-weight: 600;">DICTIONARY</div>
           <strong style="font-size: 15px;">非営利用語辞典</strong>
         </div>
-        <span style="margin-left: auto; color: var(--blue-500);">→</span>
+        <span style="margin-left: auto; color: var(--navy-600);" aria-hidden="true">→</span>
       </a>
       <a href="#" style="text-decoration: none; display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--ink-200); color: var(--navy-900); padding: 18px 22px; border-radius: var(--r-md);">
         <div style="width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--blue-100); color: var(--blue-500); display: grid; place-items: center;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>
         </div>
         <div>
-          <div style="font-family: var(--ff-en); font-size: 10px; letter-spacing: .2em; color: var(--blue-600); font-weight: 600;">FOUNDATION</div>
+          <div style="font-family: var(--ff-en); font-size: 12px; letter-spacing: .2em; color: var(--blue-600); font-weight: 600;">FOUNDATION</div>
           <strong style="font-size: 15px;">じぶんでできる公益法人設立</strong>
         </div>
-        <span style="margin-left: auto; color: var(--blue-500);">→</span>
+        <span style="margin-left: auto; color: var(--navy-600);" aria-hidden="true">→</span>
       </a>
     </div>
   </div>
@@ -2219,24 +2286,24 @@
       </div>
       <div>
         <h2>お問合せブロック</h2>
-        <p>「電話番号 → 受付時間 → 問合せフォーム」の3点セットを基本に。電話番号は <strong>Inter / Tabular</strong> で大きく組み、視認性とタップしやすさを最優先に。フッター上部・サービスページ最下部で必ず設置。</p>
+        <p>「電話番号 → 受付時間 → 問合せフォーム」の3点セットを基本に。電話番号は <strong>Inter / Tabular</strong> で大きく組み、視認性とタップしやすさを最優先に。フッター上部・サービスページ最下部で必ず設置。財団サイトではこの形を使わず、電話番号はフッターだけに置きます（§16-6）。</p>
       </div>
     </div>
 
     <div class="card" style="padding: 0; overflow: hidden;">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; min-height: 220px;">
-        <div class="on-dark" style="padding: 36px 40px; background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: #fff; position: relative; overflow: hidden;">
+      <div class="contact-grid">
+        <div class="on-dark" style=" background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: #fff; position: relative; overflow: hidden;">
           <div style="position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(123,193,237,.4), transparent 70%); pointer-events: none;"></div>
-          <span class="eyebrow-en solo" style="color: var(--blue-300);">CONTACT</span>
+          <span class="eyebrow-en" style="color: var(--blue-300);">CONTACT</span>
           <h3 style="margin: 8px 0 4px; font-size: 24px;">お問合せはこちら</h3>
-          <p style="margin: 0 0 20px; color: rgba(255,255,255,.78); font-size: 13px;">運営に関するご相談・資料請求など、お気軽にお問合せください。</p>
-          <a href="tel:0355772023" style="text-decoration: none; color: #fff; display: inline-flex; align-items: baseline; gap: 12px;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: relative; top: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span style="font-family: var(--ff-en); font-size: 36px; font-weight: 800; letter-spacing: .02em; font-feature-settings: 'tnum';">03-5577-2023</span>
+          <p style="margin: 0 0 20px; color: rgba(255,255,255,.86);">運営に関するご相談・資料請求など、お気軽にお問合せください。</p>
+          <a href="tel:0355772023" style="text-decoration: none; color: #fff; display: inline-flex; min-height: 44px; align-items: center; gap: 12px;">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="contact-tel">03-5577-2023</span>
           </a>
-          <p style="margin: 12px 0 0; font-size: 12px; color: var(--blue-200);">受付時間 平日9:00–17:00（土日祝休み）</p>
+          <p style="margin: 12px 0 0; font-size: 14px; color: var(--blue-200);">受付時間 平日9:00–17:00（土日祝休み）</p>
         </div>
-        <div style="padding: 36px 40px; background: var(--white); display: flex; flex-direction: column; justify-content: center; gap: 12px;">
+        <div style=" background: var(--white); display: flex; flex-direction: column; justify-content: center; gap: 12px;">
           <a class="btn btn-primary btn-lg" href="#">新規ご利用に関するお問合せ →</a>
           <a class="btn btn-outline btn-lg" href="#">資料請求 →</a>
           <a class="btn btn-link" href="#" style="align-self: flex-start; margin-top: 4px;">その他のお問合せフォーム</a>
@@ -2260,7 +2327,7 @@
       </div>
     </div>
 
-    <table class="ds-table">
+    <div class="scroll-x" tabindex="0" role="region" aria-label="配色の補正"><table class="ds-table">
       <thead>
         <tr><th>用途</th><th>v1.0（実測）</th><th>v1.1 以降（実測）</th></tr>
       </thead>
@@ -2301,10 +2368,22 @@
           <td><span class="chip-color" style="--c:#234E91">Navy 600 #234E91</span> <span class="ratio ok">7.23 ✓</span></td>
         </tr>
       </tbody>
-    </table>
-    <p class="muted" style="margin-top: var(--s-3); font-family: var(--ff-jp);">Blue 500 は「罫・アイコン・24px 以上の大きい図形」の装飾専用に格下げ。Blue 400 はホバー下線とダーク面のテキスト専用、Ink 500 は無効状態と装飾罫専用です。</p>
+    </table></div>
+    <p class="muted" style="margin-top: var(--s-3); font-family: var(--ff-jp);">Blue 500 は罫・アイコン・チェックボックスの地・24px 以上の文字だけに使う（§17-10）。Blue 400 はホバー下線と Navy 900・800 の面の文字だけ（次の表）、Ink 500 は無効状態と装飾罫専用です。</p>
 
-    <h4 class="subhead">インタラクションの規定</h4>
+    <h3 class="subhead">濃紺の面に載せる文字の色</h3>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="濃紺の面に載せる文字の色"><table class="ds-table">
+      <thead><tr><th>文字の色</th><th>Navy 900</th><th>Navy 800</th><th>Navy 700</th><th>Navy 600</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip-color" style="--c:#FFFFFF">白</span></td><td><span class="ratio ok">15.82 ✓</span></td><td><span class="ratio ok">12.96 ✓</span></td><td><span class="ratio ok">10.38 ✓</span></td><td><span class="ratio ok">8.17 ✓</span></td></tr>
+        <tr><td><span class="chip-color" style="--c:#BFE0F4">Blue 200</span></td><td><span class="ratio ok">11.44 ✓</span></td><td><span class="ratio ok">9.37 ✓</span></td><td><span class="ratio ok">7.50 ✓</span></td><td><span class="ratio ok">5.91 ✓</span></td></tr>
+        <tr><td><span class="chip-color" style="--c:#7BC1ED">Blue 300</span></td><td><span class="ratio ok">8.06 ✓</span></td><td><span class="ratio ok">6.60 ✓</span></td><td><span class="ratio ok">5.28 ✓</span></td><td><span class="ratio ng">4.16 ✕</span></td></tr>
+        <tr><td><span class="chip-color" style="--c:#4FA6E2">Blue 400</span></td><td><span class="ratio ok">5.94 ✓</span></td><td><span class="ratio ok">4.87 ✓</span></td><td><span class="ratio ng">3.90 ✕</span></td><td><span class="ratio ng">3.07 ✕</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top: var(--s-3);">通常の大きさの文字（4.5:1）で判定。グラデーションの面は、文字が載る範囲のいちばん明るい色で見る。Navy 600 まで明るくなる面では白か Blue 200 を使う（§18-4）。</p>
+
+    <h3 class="subhead">インタラクションの規定</h3>
     <div class="grid-3">
       <div class="card">
         <h4>フォーカスは必ず見える</h4>
@@ -2318,15 +2397,15 @@
       <div class="card">
         <h4>状態は色だけで示さない</h4>
         <p>「完了・受付中」は Navy 700 を流用するためブランド色と区別できない。<strong>チェック印＋テキストラベルを併記</strong>する（WCAG 1.4.1）。</p>
-        <div style="margin-top: 14px;"><span class="badge-pill"><span class="dot"></span>受付中</span></div>
+        <div style="margin-top: 14px;"><span class="badge-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>受付中</span></div>
       </div>
     </div>
 
-    <h4 class="subhead">モーション</h4>
+    <h3 class="subhead">モーション</h3>
     <div class="grid-2">
       <div class="card">
         <h4>演出は入場の1パターンだけ</h4>
-        <p>0.6s / <code class="tok">cubic-bezier(.22,1,.36,1)</code> / 14px 上昇＋フェード。ヒーロー内は 60〜280ms のディレイで順に立ち上げる。カードは hover の 2px 上昇と影のみ。</p>
+        <p>0.6s / <code class="tok">cubic-bezier(.22,1,.36,1)</code> / 14px 上昇＋フェード。ヒーロー内は 60〜280ms のディレイで順に立ち上げる。カードは hover の 2px 上昇と影のみで、<strong>ボタンは浮かせず色だけを変える</strong>。</p>
       </div>
       <div class="card">
         <h4><code class="tok">prefers-reduced-motion</code> で止める</h4>
@@ -2350,8 +2429,8 @@
       </div>
     </div>
 
-    <h4 class="subhead">写真の上のテキストは「白ハロ」で浮かせる</h4>
-    <p style="margin: 0 0 var(--s-4); color: var(--ink-600); font-size: 13px;">写真を全幅背景にして濃紺の文字を直接載せる場合、白いぼかしの縁取り（<code class="tok">text-shadow</code> 4段）で可読性を確保します。<strong>白抜き文字にはしません。</strong>ロゴだけは別ルールで、白いプレートに載せます（§09）。</p>
+    <h3 class="subhead">写真の上のテキストは「白ハロ」で浮かせる</h3>
+    <p style="margin: 0 0 var(--s-4); color: var(--ink-700);">写真を全幅背景にして濃紺の文字を直接載せる場合、白いぼかしの縁取り（<code class="tok">text-shadow</code> 4段）で可読性を確保します。<strong>白抜き文字にはしません。</strong>ロゴだけは別ルールで、白いプレートに載せます（§09）。</p>
     <div class="grid-2">
       <div>
         <div class="halo-demo"><div class="halo-text">担い手が減る時代に<br/>公益活動の歩みを止めない</div></div>
@@ -2363,12 +2442,12 @@
       </div>
     </div>
 
-    <h4 class="subhead">ヒーローの構成順</h4>
+    <h3 class="subhead">ヒーローの構成順</h3>
     <div class="card">
       <p style="margin:0">グループ帰属バッジ（Navy 800 のピル / 12px）→ 英字エイブロー → <strong>Serif キャッチ（2行・句読点なし・改行で区切る）</strong>→ リード 16px → 補足 14px → CTA 2つ（Primary ＋ Outline）。文字側には白のフェード（<code class="tok">rgba(255,255,255,.65)</code> → transparent）を重ね、写真上のアウトラインボタンには <code class="tok">rgba(255,255,255,.7)</code> ＋ <code class="tok">backdrop-filter: blur(4px)</code> を敷きます。オレンジのキャッチピルは使いません。</p>
     </div>
 
-    <h4 class="subhead">画像枠は実比率に合わせる（白帯禁止）</h4>
+    <h3 class="subhead">画像枠は実比率に合わせる（白帯禁止）</h3>
     <div class="grid-3">
       <div class="card">
         <h4>枠を画像の比率に合わせる</h4>
@@ -2384,8 +2463,8 @@
       </div>
     </div>
 
-    <h4 class="subhead">レイアウトの確定値</h4>
-    <table class="ds-table">
+    <h3 class="subhead">レイアウトの確定値</h3>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="レイアウトの確定値"><table class="ds-table">
       <thead><tr><th>項目</th><th>値</th></tr></thead>
       <tbody>
         <tr><td>コンテナ</td><td>最大 1240px / 左右余白 20px（〜767px）→ 32px（768px 以上）</td></tr>
@@ -2394,9 +2473,9 @@
         <tr><td>角丸</td><td>カード 16px ／ アイコン枠・人物写真 10px ／ ボタン・バッジはピル</td></tr>
         <tr><td>影</td><td>常用は <code class="tok">--sh-3</code> のみ。階層は hover の 2px 上昇で出す</td></tr>
       </tbody>
-    </table>
+    </table></div>
 
-    <h4 class="subhead">トークン名の衝突を避ける</h4>
+    <h3 class="subhead">トークン名の衝突を避ける</h3>
     <div class="grid-2">
       <div class="card">
         <h4>独立した名前空間を使う</h4>
@@ -2408,7 +2487,7 @@
       </div>
     </div>
 
-    <h4 class="subhead">お問合せの導線 — 電話番号の置き場所</h4>
+    <h3 class="subhead">お問合せの導線 — 電話番号の置き場所</h3>
     <div class="grid-2">
       <div class="card">
         <h4>ページ内のお問合せブロック</h4>
@@ -2436,37 +2515,38 @@
       </div>
     </div>
 
-    <h4 class="subhead">ページ見出し帯</h4>
+    <h3 class="subhead">ページ見出し帯</h3>
     <div class="sp-frame">
       <div class="sp-pagehead">
         <nav class="sp-crumb" aria-label="パンくずリスト（見本）"><a href="#">ホーム</a> / <a href="#">定款・規程</a> / <span>定款</span></nav>
-        <p class="eyebrow-en solo" style="margin-top: 24px;">Articles of Incorporation</p>
+        <p class="eyebrow-en" style="margin-top: 24px;">Articles of Incorporation</p>
         <div class="sp-h1">定款</div>
       </div>
       <div class="sp-pagehead">
         <nav class="sp-crumb" aria-label="パンくずリスト（見本・記事）"><a href="#">ホーム</a> / <a href="#">お知らせ</a> / <span>記事</span></nav>
-        <p class="eyebrow-en solo" style="margin-top: 24px;">News</p>
+        <p class="eyebrow-en" style="margin-top: 24px;">News</p>
         <div class="sp-h1 is-article">全国公益AIナビ 0.8.0 を公開しました</div>
         <div class="sp-meta"><span class="sp-date">2026.11.04</span>　<span class="sp-pill">お知らせ</span></div>
       </div>
     </div>
     <p class="muted" style="margin-top: 10px;">上: 一覧・固定ページ（h1 24 → 32px）。下: 記事の詳細（h1 22 → 28px、本文と同じ 768px の列）。帯は Ink 50 の地に Ink 200 の下線。中央寄せ＋下線の見出しは使いません。</p>
 
-    <h4 class="subhead">記事本文の読み替え</h4>
+    <h3 class="subhead">記事本文の読み替え</h3>
     <div class="grid-2 sp-stack">
+      <!-- 見本の中の見出し。実際の記事では h2・h3・h4 で組む（ここでは文書の見出しと混ざらないよう段を下げている） -->
       <div class="sp-frame sp-prose">
-        <h2>第1章　総則</h2>
+        <h4 class="p-h2">第1章　総則</h4>
         <p>本文は 16px・行送り 1.8・Ink 800（v1.5。§18）。リンクは <a href="#">Navy 600 の下線</a>で、hover で Navy 800 になります。</p>
-        <h3>目的と事業</h3>
+        <h5 class="p-h3">目的と事業</h5>
         <p>h3 は Navy 700。見出しは太さではなく Navy の濃さの段で分けます。</p>
-        <h4>第3条（目的）</h4>
+        <h6 class="p-h4">第3条（目的）</h6>
         <p>規程の条見出しは Ink 100 の地に Navy 700 の縦線を置いた帯にします。</p>
         <blockquote>引用は斜体にせず、引用符も付けません。</blockquote>
       </div>
       <div class="card">
         <h4>保存済みの HTML は変えない</h4>
         <p>CMS の本文はそのままにして、スタイル側で色と見出しを読み替えます（§15-4 と同じ考え方）。本文の要素に色のクラスを足すと読み替えより強くなるので、足しません。</p>
-        <table class="ds-table" style="margin-top: 16px;">
+        <div class="scroll-x" style="margin-top: 16px;" tabindex="0" role="region" aria-label="記事本文の要素"><table class="ds-table">
           <thead><tr><th>要素</th><th>規定</th></tr></thead>
           <tbody>
             <tr><td>h2</td><td>20 → 22px / Navy 800 / Ink 200 の 1px 下線</td></tr>
@@ -2474,11 +2554,11 @@
             <tr><td>h4</td><td>16px / Ink 100 地＋Navy 700 の 3px 縦線</td></tr>
             <tr><td>引用</td><td>Blue 300 の縦線・斜体なし・引用符なし</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
-    <h4 class="subhead">お知らせの行とページ送り</h4>
+    <h3 class="subhead">お知らせの行とページ送り</h3>
     <div class="grid-2 sp-stack">
       <div>
         <ul class="sp-news">
@@ -2496,23 +2576,23 @@
       </div>
     </div>
 
-    <h4 class="subhead">一覧の絞り込みと年見出し</h4>
-    <div class="sp-filter" aria-label="カテゴリで絞り込む（見本）">
+    <h3 class="subhead">一覧の絞り込みと年見出し</h3>
+    <div class="sp-filter" role="group" aria-label="カテゴリで絞り込む（見本）">
       <span class="on" aria-current="page">すべて</span><a href="#">お知らせ</a><a href="#">更新履歴</a>
     </div>
-    <div class="sp-year"><span class="sp-en">2026</span>年</div>
-    <ul class="sp-news sp-news-fixed">
+    <h4 class="sp-year"><span class="sp-en">2026</span>年</h4>
+    <ul class="sp-news">
       <li><span class="sp-date">2026.10.10</span><span class="sp-pill sp-pill-update">更新履歴</span><a href="#">全国公益AIナビが 0.8.0 にアップデートしました</a></li>
       <li><span class="sp-date">2026.09.09</span><span class="sp-pill">お知らせ</span><a href="#">資料集を公開しました</a></li>
     </ul>
-    <div class="sp-year" style="margin-top: 48px;"><span class="sp-en">2025</span>年</div>
-    <ul class="sp-news sp-news-fixed">
+    <h4 class="sp-year" style="margin-top: 48px;"><span class="sp-en">2025</span>年</h4>
+    <ul class="sp-news">
       <li><span class="sp-date">2025.07.01</span><span class="sp-pill">お知らせ</span><a href="#">全国公益AIナビβ版をリリースしました</a></li>
     </ul>
-    <p class="muted" style="margin-top: 10px;">絞り込みは切り替えるたびに URL が変わるリンク（<code class="tok">?category=update</code>）。選んでいるものは Navy 700 の地・白文字。記事のあるカテゴリだけ出し、2つ未満なら出さない。年見出しは日本時間の公開年。カテゴリの列は 80px に固定して題の頭をそろえる。更新履歴のピルは Blue 100 の地・Navy 700 の文字（§17-9）。</p>
+    <p class="muted" style="margin-top: 10px;">絞り込みは切り替えるたびに URL が変わるリンク（<code class="tok">?category=update</code>。この見本では画面の中だけで切り替わる）。選んでいるものは Navy 700 の地・白文字。記事のあるカテゴリだけ出し、2つ未満なら出さない。年見出しは日本時間の公開年。カテゴリの列は 80px に固定して題の頭をそろえる。更新履歴のピルは Blue 100 の地・Navy 700 の文字（§17-9）。</p>
 
-    <h4 class="subhead">項目と値の表</h4>
-    <div class="sp-kv">
+    <h3 class="subhead">項目と値の表</h3>
+    <div class="sp-kv" tabindex="0" role="region" aria-label="項目と値の表の見本">
       <table>
         <tbody>
           <tr><th scope="row">理事長</th><td>（氏名）</td></tr>
@@ -2523,7 +2603,7 @@
     </div>
     <p class="muted" style="margin-top: 10px;">外枠と行の区切りは Ink 200、角丸 16px、幅 880px まで。見出し列は Ink 50 の地・Navy 800・500 で、行見出し（<code class="tok">th scope="row"</code>）として組む。狭い画面では表だけを横にスクロールさせます。</p>
 
-    <h4 class="subhead">別ドメインの埋め込み</h4>
+    <h3 class="subhead">別ドメインの埋め込み</h3>
     <div class="grid-3 sp-stack">
       <div class="card">
         <h4>二重スクロールを作らない</h4>
@@ -2539,8 +2619,8 @@
       </div>
     </div>
 
-    <h4 class="subhead">部品の使う場面と使わない場面</h4>
-    <table class="ds-table">
+    <h3 class="subhead">部品の使う場面と使わない場面</h3>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="部品の使い分け"><table class="ds-table">
       <thead><tr><th>部品</th><th>使う場面</th><th>使わない場面</th></tr></thead>
       <tbody>
         <tr><td>コンテナ</td><td>ページ・セクションの横幅と左右の余白。記事は 768px の列</td><td>入れ子にしない</td></tr>
@@ -2552,7 +2632,7 @@
         <tr><td>ページ送り</td><td>2ページ以上ある一覧</td><td>1ページだけの一覧</td></tr>
         <tr><td>記事本文</td><td>CMS のリッチテキスト</td><td>色・文字の大きさの追加指定</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="muted" style="margin-top: 10px;">足りない見た目は部品の種類を増やして足し、ページごとに色や角丸を上書きしない。トークンは増やさない。下書きプレビューの帯（編集者だけが見る）に限り、フレームワーク標準の amber を使ってよい（§17-8）。</p>
   </div>
 </section>
@@ -2563,6 +2643,29 @@
     本書はブランド資産の使用方針をまとめたガイドラインです。Web・印刷物の制作時はかならず本書を参照してください。</p>
   </div>
 </footer>
+
+<script>
+  // 見本のリンク（href="#"）は移動させない
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+
+  // 絞り込みの見本。選んだものを現在地にし、行と年見出しを出し分ける
+  const filter = document.querySelector('.sp-filter');
+  filter.addEventListener('click', e => {
+    const picked = e.target.closest('a');
+    if (!picked) return;
+    const label = picked.textContent;
+    filter.innerHTML = ['すべて', 'お知らせ', '更新履歴'].map(t => t === label
+      ? `<span class="on" aria-current="page" tabindex="-1">${t}</span>`
+      : `<a href="#">${t}</a>`).join('');
+    filter.querySelector('.on').focus();
+    for (let el = filter.nextElementSibling; el && !el.matches('p'); el = el.nextElementSibling) {
+      if (!el.matches('.sp-news')) continue;
+      const rows = [...el.children];
+      rows.forEach(li => { li.hidden = label !== 'すべて' && li.querySelector('.sp-pill').textContent !== label; });
+      el.hidden = el.previousElementSibling.hidden = rows.every(li => li.hidden);
+    }
+  });
+</script>
 
 </body>
 </html>
