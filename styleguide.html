@@ -1080,6 +1080,18 @@
   .photo-catch { margin: 16px 0 0; font-family: var(--ff-jp-serif); font-size: clamp(24px, 4vw, 40px); font-weight: 600; line-height: 1.45; color: var(--navy-900); }
   .photo-lead { margin: 20px 0 0; font-size: 16px; line-height: 1.8; color: var(--ink-800); }
   @media (max-width: 640px) { .halo-demo.photo-demo { padding: 32px 20px; } }
+
+  /* §22-1 記事の表。見本は 375px の画面の本文の幅にそろえる */
+  .at-pair { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+  .at-pair > div { width: 335px; max-width: 100%; }
+  .at-label { margin: 0 0 8px; font-size: 14px; color: var(--ink-700); }
+  .at-table { overflow-x: auto; border: 1px solid var(--ink-200); border-radius: var(--r-lg); }
+  .at-table table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; line-height: 1.7; color: var(--ink-800); }
+  .at-table th, .at-table td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ink-200); }
+  .at-table.is-narrow th, .at-table.is-narrow td { padding-left: 10px; padding-right: 10px; }
+  .at-table th { background: var(--ink-50); color: var(--navy-800); font-weight: 500; border-bottom-color: var(--ink-300); }
+  .at-table th + th, .at-table td + td { border-left: 1px solid var(--ink-200); }
+  .at-table tr:last-child > td { border-bottom: 0; }
 </style>
 </head>
 <body>
@@ -1111,6 +1123,7 @@
       <a href="#roles">役割・フォーム・表記</a>
       <a href="#genre">自称・分類の色</a>
       <a href="#photo-text">写真の上の文字</a>
+      <a href="#article-table">記事の表と印刷</a>
     </div>
   </div>
 </nav>
@@ -1118,7 +1131,7 @@
 <!-- ===== Doc hero ===== -->
 <header class="doc-hero">
   <div class="page doc-hero-inner">
-    <div class="doc-hero-eyebrow">Design System v1.8</div>
+    <div class="doc-hero-eyebrow">Design System v1.9</div>
     <h1>信頼を<br/><span class="accent">よりモダンに</span>伝える</h1>
     <p>全国公益法人協会のブランド資産を、上品な<strong>ミディアムブルー</strong>とクールグレーで再定義したデザインシステムです。Web・印刷物・広報物まで、一貫した佇まいで「公益・一般法人の心強いミカタ」を表現します。</p>
     <div class="doc-hero-meta">
@@ -2934,9 +2947,67 @@
   </div>
 </section>
 
+<!-- ====== Section: 記事の表の余白と印刷 (v1.9 §22) ====== -->
+<section class="ds" id="article-table">
+  <div class="page">
+    <div class="ds-head">
+      <div>
+        <span class="ds-head-num">22</span>
+        <div class="ds-head-tag">Article Table &amp; Print</div>
+      </div>
+      <div>
+        <h2>記事の表の余白と印刷</h2>
+        <p>本文と表を 16px に上げたことに伴う2点です。狭い画面では表の余白を詰め、印刷では前の大きさを使います。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">狭い画面の記事の表</h3>
+    <div class="at-pair">
+      <div>
+        <p class="at-label"><strong>767px 以下</strong> 左右の余白 10px</p>
+        <div class="at-table is-narrow" tabindex="0" role="region" aria-label="左右の余白 10px の表の見本">
+          <table>
+            <thead><tr><th>書類</th><th>作成</th><th>備置き</th><th>提出</th></tr></thead>
+            <tbody>
+              <tr><td>事業計画書</td><td>開始の前日まで</td><td>年度の末日まで</td><td>開始の前日まで</td></tr>
+              <tr><td>財産目録</td><td>終了後3か月以内</td><td>5年間</td><td>終了後3か月以内</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p class="at-label"><strong>狭い画面では使わない</strong> 左右の余白 14px</p>
+        <div class="at-table" tabindex="0" role="region" aria-label="左右の余白 14px の表の見本">
+          <table>
+            <thead><tr><th>書類</th><th>作成</th><th>備置き</th><th>提出</th></tr></thead>
+            <tbody>
+              <tr><td>事業計画書</td><td>開始の前日まで</td><td>年度の末日まで</td><td>開始の前日まで</td></tr>
+              <tr><td>財産目録</td><td>終了後3か月以内</td><td>5年間</td><td>終了後3か月以内</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="margin: 10px 0 var(--s-5); font-family: var(--ff-jp);">どちらも幅 335px（375px の画面の本文の幅）・文字 16px・行送り 1.7・上下の余白 10px。768px 以上は左右 14px。入りきらなくても文字は小さくせず、表だけを横にスクロールさせる（§22-1）</p>
+
+    <h3 class="subhead">記事を印刷するときの大きさ</h3>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="記事の画面と印刷の大きさ"><table class="ds-table">
+      <thead><tr><th>要素</th><th>画面（§18）</th><th>印刷・PDF 保存</th></tr></thead>
+      <tbody>
+        <tr><td>本文</td><td>16px</td><td><strong>15px</strong></td></tr>
+        <tr><td>h3</td><td>18px</td><td><strong>17px</strong></td></tr>
+        <tr><td>h4（帯のない小見出し）</td><td>16px</td><td><strong>15px</strong></td></tr>
+        <tr><td>表の文字</td><td>16px</td><td><strong>14px</strong></td></tr>
+        <tr><td>表のセルの左右の余白</td><td>14px（767px 以下は 10px）</td><td><strong>14px</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top: 10px; font-family: var(--ff-jp);">行送り・色・h2・規程の条見出し（帯つきの h4・16px）は画面と同じ。公開中の4記事を A4 の PDF にすると、画面と同じ大きさより1〜4枚少なく収まる（例: 28枚 → 24枚。§22-2）</p>
+  </div>
+</section>
+
 <footer class="doc-foot">
   <div class="page">
-    <p>© <strong>全国公益法人協会</strong> · Design System v1.8 — Updated 2026.12<br/>
+    <p>© <strong>全国公益法人協会</strong> · Design System v1.9 — Updated 2026.12<br/>
     本書はブランド資産の使用方針をまとめたガイドラインです。Web・印刷物の制作時はかならず本書を参照してください。</p>
   </div>
 </footer>
